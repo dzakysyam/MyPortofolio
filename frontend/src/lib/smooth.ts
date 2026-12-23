@@ -11,11 +11,19 @@ export function jump(id: string) {
   if (!el) return
   const top = Math.max(0, el.getBoundingClientRect().top + scrollY - 70)
   if (reduced()) return scrollTo(0, top)
+  const root = document.documentElement
+  const prev = root.style.scrollBehavior
+  root.style.scrollBehavior = 'auto'
+  const restore = () => {
+    root.style.scrollBehavior = prev
+  }
   gsap.to(window, {
     duration: 1,
     ease: 'power3.inOut',
     scrollTo: { y: top, autoKill: true },
     overwrite: true,
+    onComplete: restore,
+    onInterrupt: restore,
   })
 }
 
