@@ -296,8 +296,8 @@ export default function Lanyard({ p, visible, flip, turn, loaded }: Props) {
       if (!width || !height) return
       renderer.setSize(width, height)
       camera.aspect = width / height
-      // kartu tetap utuh pada layar sempit
-      camera.position.z = Math.max(12, 8.2 / camera.aspect)
+      // kartu tetap utuh pada layar sempit dan saat diayunkan ke samping
+      camera.position.z = Math.max(12, 11.5 / camera.aspect)
       camera.updateProjectionMatrix()
       wake()
     })

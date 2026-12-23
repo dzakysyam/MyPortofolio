@@ -292,6 +292,9 @@ header {
   background: var(--ink);
   color: var(--paper);
 }
+#home {
+  overflow-x: clip;
+}
 .hero {
   display: grid;
   grid-template-columns: 56% 44%;
@@ -379,6 +382,7 @@ h1 {
 }
 .badge-area {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   margin-left: 1%;
   min-width: 0;
@@ -410,7 +414,7 @@ h1 {
 }
 .lanyard {
   position: absolute;
-  inset: 0 -7%;
+  inset: 0 -35%;
   filter: drop-shadow(9px 17px 11px #2c1f1336);
   cursor: grab;
   animation: drop 0.9s cubic-bezier(0.21, 0.9, 0.23, 1);
@@ -560,7 +564,10 @@ h1 {
   .intro p {
     max-width: 90%;
   }
-  .hero {
+  #home {
+  overflow-x: clip;
+}
+.hero {
     min-height: 510px;
   }
   .hint {
@@ -583,7 +590,10 @@ h1 {
   .tools .pill {
     display: none;
   }
-  .hero {
+  #home {
+  overflow-x: clip;
+}
+.hero {
     grid-template-columns: 100%;
     min-height: auto;
   }
@@ -627,7 +637,7 @@ h1 {
   .badge-area {
     margin: 26px 0 0;
     height: min(119vw, 515px);
-    overflow: hidden;
+    overflow: visible;
   }
   .hint {
     bottom: 4%;
@@ -639,7 +649,7 @@ h1 {
     margin-right: 25px;
   }
   .lanyard {
-    inset: 0;
+    inset: 0 calc(var(--pad) * -1);
   }
   .crosses {
     inset: 12% 2%;
