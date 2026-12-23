@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { Brand } from '../lib/brand'
 import { Fallback, useNear } from '../lib/ui'
 import type { Profile } from '../api/types'
@@ -8,17 +8,20 @@ const STICKER = '/media/brand/stiker-kode.png'
 
 export default function ProfileCard({ p, gl }: { p: Profile; gl: boolean }) {
   const { ref, visible } = useNear()
-  const fine = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches
+  const [lost, setLost] = useState(false)
+  const fine =
+    typeof matchMedia !== 'undefined' &&
+    matchMedia('(hover: hover) and (pointer: fine)').matches
   const flat = <img className="sticker-flat" src={STICKER} alt="" />
   return (
     <figure className="profile">
       <div className="shot" ref={ref}>
         <img src="/media/brand/potret-kerja.webp" alt={p.fullName} />
         <div className="sticker-zone">
-          {gl && fine && visible ? (
+          {gl && fine && !lost && visible ? (
             <Fallback fallback={flat}>
               <Suspense fallback={flat}>
-                <StickerZone />
+                <StickerZone onContextLost={() => setLost(true)} />
               </Suspense>
             </Fallback>
           ) : (
@@ -45,6 +48,14 @@ export default function ProfileCard({ p, gl }: { p: Profile; gl: boolean }) {
   )
 }
 
-function StickerZone() {
-  return <StickerPeel imageSrc={STICKER} width={96} rotate={-8} initialPosition={{ x: 9999, y: 9999 }} />
+function StickerZone({ onContextLost }: { onContextLost: () => void }) {
+  return (
+    <StickerPeel
+      imageSrc={STICKER}
+      width={96}
+      rotate={-8}
+      initialPosition={{ x: 9999, y: 9999 }}
+      onContextLost={onContextLost}
+    />
+  )
 }

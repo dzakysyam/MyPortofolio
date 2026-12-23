@@ -34,9 +34,10 @@ export default function Dock({ t, active, menu }: { t: Translate; active: string
       className="dock"
       ref={bar}
       aria-label={t('Navigasi bawah', 'Bottom navigation')}
-      onPointerMove={(e: PointerEvent) => grow(e.clientX)}
+      onPointerMove={(e: PointerEvent) => e.pointerType === 'mouse' && grow(e.clientX)}
       onPointerLeave={() => grow(null)}
       onPointerUp={() => grow(null)}
+      onPointerCancel={() => grow(null)}
     >
       {items.map(([id, a, b, Icon]) => (
         <button key={id} aria-label={t(a, b)} title={t(a, b)} aria-current={current === id} onClick={() => jump(id)}>

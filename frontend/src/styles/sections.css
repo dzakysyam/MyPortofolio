@@ -711,9 +711,17 @@ footer .bottom {
 .sticker-flat {
   position: absolute;
   width: 84px;
+  max-width: 84px;
+  height: auto;
   right: 8px;
   bottom: 8px;
   transform: rotate(-8deg);
+}
+@media (max-width: 760px) {
+  .sticker-flat {
+    width: 72px;
+    max-width: 72px;
+  }
 }
 .about .profile figcaption {
   display: flex;
@@ -863,7 +871,9 @@ footer .bottom {
     padding: 8px;
     border: 1px solid var(--line);
     border-radius: 40px;
-    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
     box-shadow: 0 10px 30px #0002;
     touch-action: none;
   }
@@ -908,10 +918,11 @@ footer .bottom {
 }
 @media (max-width: 360px) {
   .dock {
-    gap: 1px;
+    gap: 2px;
   }
   .dock button {
-    width: 40px;
+    width: 42px;
+    height: 44px;
   }
 }
 /* skeleton */

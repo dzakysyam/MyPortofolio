@@ -7,5 +7,6 @@ declare const StickerPeel: ComponentType<{
   initialPosition?: 'center' | { x: number; y: number }
   peelBackHoverPct?: number
   peelBackActivePct?: number
+  onContextLost?: () => void
 }>
 export default StickerPeel

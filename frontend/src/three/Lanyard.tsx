@@ -286,6 +286,11 @@ export default function Lanyard({ p, visible, flip, turn, loaded }: Props) {
       wake()
     }
     const canvas = renderer.domElement
+    const lost = (e: Event) => {
+      e.preventDefault()
+      loaded(false)
+    }
+    canvas.addEventListener('webglcontextlost', lost)
     canvas.addEventListener('pointerdown', down)
     canvas.addEventListener('pointermove', move)
     canvas.addEventListener('pointerup', up)
@@ -310,6 +315,7 @@ export default function Lanyard({ p, visible, flip, turn, loaded }: Props) {
       live.current.wake = () => {}
       size.disconnect()
       document.removeEventListener('visibilitychange', wake)
+      canvas.removeEventListener('webglcontextlost', lost)
       scene.traverse((o) => {
         if (o instanceof T.Mesh) {
           o.geometry.dispose()

@@ -596,7 +596,7 @@ const StickerPeel = ({
       }
       hit.style.width = `${s.width}px`;
       hit.style.height = `${h}px`;
-      if (!state.placed) {
+      if (!state.placed && bounds.width > 10 && bounds.height > 10) {
         const start = s.initialPosition;
         const offset = start && typeof start === 'object' ? start : { x: 0, y: 0 };
         state.x = bounds.width / 2 + (offset.x || 0);
@@ -984,6 +984,11 @@ const StickerPeel = ({
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeaveWindow);
     document.addEventListener('visibilitychange', onVisibility);
+    const onContextLost = event => {
+      event.preventDefault();
+      settingsRef.current.onContextLost?.();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
     hit.addEventListener('pointermove', onHitMove);
     hit.addEventListener('pointerleave', onHitLeave);
     hit.addEventListener('pointerdown', onHitDown);
@@ -1006,6 +1011,7 @@ const StickerPeel = ({
       window.removeEventListener('pointermove', onPointerMove);
       document.documentElement.removeEventListener('pointerleave', onLeaveWindow);
       document.removeEventListener('visibilitychange', onVisibility);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       hit.removeEventListener('pointermove', onHitMove);
       hit.removeEventListener('pointerleave', onHitLeave);
       hit.removeEventListener('pointerdown', onHitDown);
