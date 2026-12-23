@@ -327,6 +327,7 @@ dialog {
 }
 dialog::backdrop {
   background: #0c0b09bb;
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
 .close {
@@ -865,6 +866,9 @@ footer .bottom {
     background: var(--paper);
     box-shadow: 0 10px 30px #0002;
     touch-action: none;
+  }
+  footer {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
   .dock button {
     display: grid;

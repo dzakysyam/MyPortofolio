@@ -293,6 +293,7 @@ header {
   color: var(--paper);
 }
 #home {
+  overflow-x: hidden;
   overflow-x: clip;
 }
 .hero {
@@ -565,6 +566,7 @@ h1 {
     max-width: 90%;
   }
   #home {
+  overflow-x: hidden;
   overflow-x: clip;
 }
 .hero {
@@ -591,6 +593,7 @@ h1 {
     display: none;
   }
   #home {
+  overflow-x: hidden;
   overflow-x: clip;
 }
 .hero {
@@ -692,6 +695,9 @@ h1 {
 }
 .lanyard canvas {
   touch-action: pan-y !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .marquees::after {
