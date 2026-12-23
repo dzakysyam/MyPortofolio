@@ -26,9 +26,6 @@ export default function App() {
   const reduce = useMedia('(prefers-reduced-motion: reduce)')
   const [hasGL] = useState(() => !reduce && webgl())
   const gl = hasGL && !reduce
-  const isApple =
-    typeof navigator !== 'undefined' &&
-    /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(navigator.userAgent)
   const t = useCallback<Translate>(
     (id, en) => (lang === 'id' ? id : en),
     [lang],
@@ -37,9 +34,6 @@ export default function App() {
     document.documentElement.dataset.theme = night ? 'dark' : 'light'
     save('theme', night ? 'dark' : 'light')
   }, [night])
-  useEffect(() => {
-    document.documentElement.classList.toggle('is-apple', isApple)
-  }, [isApple])
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -86,7 +80,7 @@ export default function App() {
           profile={data.profile}
         />
       </main>
-      {!isApple && <Dock t={t} active={active} menu={() => palette(true)} />}
+      <Dock t={t} active={active} menu={() => palette(true)} />
       {cmd && <StackNav t={t} active={active} close={() => palette(false)} />}
     </>
   )

@@ -11,6 +11,10 @@ export function jump(id: string) {
   if (!el) return
   const top = Math.max(0, el.getBoundingClientRect().top + scrollY - 70)
   if (reduced()) return scrollTo(0, top)
+  if (!matchMedia('(pointer: fine)').matches) {
+    window.scrollTo({ top, behavior: 'smooth' })
+    return
+  }
   const root = document.documentElement
   const prev = root.style.scrollBehavior
   root.style.scrollBehavior = 'auto'

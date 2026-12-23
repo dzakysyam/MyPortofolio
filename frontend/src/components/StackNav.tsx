@@ -25,7 +25,7 @@ export default function StackNav({ t, active, close }: { t: Translate; active: s
             onClick={() => {
               close()
               // tunggu dialog tertutup agar halaman bisa digulir lagi
-              setTimeout(() => jump(id), 30)
+              setTimeout(() => jump(id), 80)
             }}
           >
             <small>{count(i + 1)}</small>

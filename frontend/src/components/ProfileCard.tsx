@@ -8,13 +8,14 @@ const STICKER = '/media/brand/stiker-kode.png'
 
 export default function ProfileCard({ p, gl }: { p: Profile; gl: boolean }) {
   const { ref, visible } = useNear()
+  const fine = typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches
   const flat = <img className="sticker-flat" src={STICKER} alt="" />
   return (
     <figure className="profile">
       <div className="shot" ref={ref}>
-        <img loading="lazy" src="/media/brand/potret-kerja.webp" alt={p.fullName} />
+        <img src="/media/brand/potret-kerja.webp" alt={p.fullName} />
         <div className="sticker-zone">
-          {gl && visible ? (
+          {gl && fine && visible ? (
             <Fallback fallback={flat}>
               <Suspense fallback={flat}>
                 <StickerZone />
