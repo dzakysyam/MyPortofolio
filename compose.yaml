@@ -1,0 +1,13 @@
+services:
+  portfolio:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+      IP_HASH_SALT: "${IP_HASH_SALT:-}"
+    volumes:
+      - portfolio_data:/app/data
+    stop_signal: SIGINT
+volumes:
+  portfolio_data:

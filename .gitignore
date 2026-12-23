@@ -1,0 +1,15 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+*.db*
+*.sqlite*
+*.log
+database/uploads/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
