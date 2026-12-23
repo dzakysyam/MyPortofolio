@@ -870,6 +870,12 @@ footer .bottom {
   footer {
     padding-bottom: calc(92px + env(safe-area-inset-bottom));
   }
+  html.is-apple .tools .hamb {
+    display: inline-flex;
+  }
+  html.is-apple footer {
+    padding-bottom: 48px;
+  }
   .dock button {
     display: grid;
     place-items: center;
