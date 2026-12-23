@@ -22,6 +22,31 @@ export default function Contact({
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = Object.fromEntries(new FormData(e.currentTarget))
+    const openMailto = () => {
+      if (String(data.website || '').trim()) {
+        set('sent')
+        return
+      }
+      const name = String(data.name || '').trim()
+      const email = String(data.email || '').trim()
+      const company = String(data.company || '').trim()
+      const message = String(data.message || '').trim()
+      const subject = encodeURIComponent(
+        `[Portfolio] ${name}${company ? ` (${company})` : ''}`,
+      )
+      const body = encodeURIComponent(
+        `${message}\n\n---\n${name}\n${email}${company ? `\n${company}` : ''}`,
+      )
+      window.location.href = `mailto:${p.email}?subject=${subject}&body=${body}`
+      set('sent')
+    }
+    if (
+      (import.meta as unknown as { env?: { VITE_STATIC?: string } }).env
+        ?.VITE_STATIC === 'true'
+    ) {
+      openMailto()
+      return
+    }
     set('sending')
     try {
       const r = await fetch('/api/v1/contact', {
@@ -30,9 +55,13 @@ export default function Contact({
         body: JSON.stringify({ ...data, lang }),
         signal: AbortSignal.timeout(12000),
       })
+      if (r.status === 404 || r.status === 405) {
+        openMailto()
+        return
+      }
       set(r.ok ? 'sent' : r.status === 429 ? 'slow' : 'fail')
     } catch {
-      set('fail')
+      openMailto()
     }
   }
   return (

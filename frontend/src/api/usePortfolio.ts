@@ -12,11 +12,26 @@ export function usePortfolio(lang: Lang) {
       error(true)
       ac.abort()
     }, 12000)
-    fetch('/api/v1/portfolio?lang=' + lang, { signal: ac.signal })
-      .then((r) => {
-        if (!r.ok) throw Error()
-        return r.json()
-      })
+    const isStatic =
+      (import.meta as unknown as { env?: { VITE_STATIC?: string } }).env
+        ?.VITE_STATIC === 'true'
+    const loadStatic = () =>
+      fetch('/data/portfolio-' + lang + '.json', { signal: ac.signal }).then(
+        (r) => {
+          if (!r.ok) throw Error()
+          return r.json()
+        },
+      )
+    const req = isStatic
+      ? loadStatic()
+      : fetch('/api/v1/portfolio?lang=' + lang, { signal: ac.signal })
+          .then((r) => {
+            const ct = r.headers.get('content-type') || ''
+            if (!r.ok || !ct.includes('application/json')) return loadStatic()
+            return r.json()
+          })
+          .catch(() => (ac.signal.aborted ? Promise.reject() : loadStatic()))
+    req
       .then(set)
       .catch(() => {
         if (!ac.signal.aborted) error(true)
