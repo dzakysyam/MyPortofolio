@@ -1,0 +1,66 @@
+// Tambah sertifikat: simpan gambar di public/media/certificates lalu tambah satu baris di sini
+export const certificates = [
+  {
+    image: '/media/certificates/kemenkeu-magang.webp',
+    id: 'Sertifikat Magang',
+    en: 'Internship Certificate',
+    issuer: 'Kementerian Keuangan RI',
+    year: '2026',
+  },
+  {
+    image: '/media/certificates/dicoding-deep-learning.webp',
+    id: 'Fundamental Deep Learning',
+    en: 'Deep Learning Fundamentals',
+    issuer: 'Dicoding Indonesia',
+    year: '2026',
+  },
+  {
+    image: '/media/certificates/dicoding-visualisasi-data.webp',
+    id: 'Dasar Visualisasi Data',
+    en: 'Data Visualisation Basics',
+    issuer: 'Dicoding Indonesia',
+    year: '2025',
+  },
+  {
+    image: '/media/certificates/gunadarma-html5.webp',
+    id: 'Membangun Website dengan HTML5',
+    en: 'Building Websites with HTML5',
+    issuer: 'Universitas Gunadarma',
+    year: '2025',
+  },
+  {
+    image: '/media/certificates/fuji-etika-kerja.webp',
+    id: 'Persiapan Etika Bekerja di Perusahaan',
+    en: 'Workplace Ethics Preparation',
+    issuer: 'LPK Fuji Bijak Prestasi',
+    year: '2022',
+  },
+  {
+    image: '/media/certificates/pijak-ai-engineer.webp',
+    id: 'Kelulusan AI Engineer',
+    en: 'AI Engineer Graduation',
+    issuer: 'Pijak x IBM SkillsBuild',
+    year: '2026',
+  },
+  {
+    image: '/media/certificates/pimnas38-peserta.webp',
+    id: 'Peserta PIMNAS 38',
+    en: 'PIMNAS 38 Participant',
+    issuer: 'Kemdiktisaintek',
+    year: '2025',
+  },
+  {
+    image: '/media/certificates/pkm-kc-pendanaan.webp',
+    id: 'Penerima Pendanaan PKM-KC',
+    en: 'PKM-KC Grant Recipient',
+    issuer: 'Kemdiktisaintek',
+    year: '2025',
+  },
+  {
+    image: '/media/certificates/sxc-it-staff.webp',
+    id: 'Staff of Information and Technology',
+    en: 'Staff of Information and Technology',
+    issuer: 'SxC International Summit',
+    year: '2025',
+  },
+]

@@ -1,0 +1,240 @@
+{
+ "pijak-ibm-skillsbuild": {
+  "w": 960,
+  "h": 1280,
+  "category": "program",
+  "year": 2026
+ },
+ "kelulusan-pijak-2026": {
+  "w": 1280,
+  "h": 960,
+  "category": "program",
+  "year": 2026
+ },
+ "infest-kemenkeu": {
+  "w": 1086,
+  "h": 1448,
+  "category": "internship",
+  "year": 2026
+ },
+ "tim-kemenkeu": {
+  "w": 720,
+  "h": 1280,
+  "category": "internship",
+  "year": 2026
+ },
+ "gedung-kemenkeu": {
+  "w": 720,
+  "h": 1280,
+  "category": "internship",
+  "year": 2026
+ },
+ "diskusi-perpustakaan": {
+  "w": 1600,
+  "h": 1200,
+  "category": "internship",
+  "year": 2026
+ },
+ "p3l-kemajuan-proyek": {
+  "w": 720,
+  "h": 1280,
+  "category": "project",
+  "year": 2026
+ },
+ "p3l-tim-sekolah": {
+  "w": 1600,
+  "h": 900,
+  "category": "project",
+  "year": 2026
+ },
+ "pimnas38-gerbang": {
+  "w": 1203,
+  "h": 1600,
+  "category": "competition",
+  "year": 2025
+ },
+ "pimnas38-pameran-siagas": {
+  "w": 1170,
+  "h": 878,
+  "category": "competition",
+  "year": 2025
+ },
+ "pimnas38-tim-siagas": {
+  "w": 1280,
+  "h": 597,
+  "category": "competition",
+  "year": 2025
+ },
+ "pimnas38-kontingen": {
+  "w": 960,
+  "h": 1280,
+  "category": "competition",
+  "year": 2025
+ },
+ "pimnas38-pembukaan": {
+  "w": 1204,
+  "h": 1600,
+  "category": "competition",
+  "year": 2025
+ },
+ "pimnas38-makassar": {
+  "w": 597,
+  "h": 1280,
+  "category": "competition",
+  "year": 2025
+ },
+ "pantai-losari": {
+  "w": 1280,
+  "h": 597,
+  "category": "competition",
+  "year": 2025
+ },
+ "kontingen-gunadarma": {
+  "w": 1280,
+  "h": 960,
+  "category": "competition",
+  "year": 2025
+ },
+ "presentasi-siagas": {
+  "w": 1280,
+  "h": 590,
+  "category": "competition",
+  "year": 2025
+ },
+ "persiapan-pimnas": {
+  "w": 597,
+  "h": 1280,
+  "category": "competition",
+  "year": 2025
+ },
+ "technofair-cyber-security": {
+  "w": 1280,
+  "h": 720,
+  "category": "competition",
+  "year": 2025
+ },
+ "tim-usai-kompetisi": {
+  "w": 597,
+  "h": 1280,
+  "category": "competition",
+  "year": 2025
+ },
+ "sxc-summit-2025": {
+  "w": 1477,
+  "h": 1108,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "sxc-tim-panitia": {
+  "w": 1108,
+  "h": 1477,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "sxc-panitia": {
+  "w": 720,
+  "h": 1280,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "sxc-backend-dev": {
+  "w": 720,
+  "h": 396,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "sxc-meet-the-series": {
+  "w": 1280,
+  "h": 960,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "techcareer-expo": {
+  "w": 1280,
+  "h": 853,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "booth-demo": {
+  "w": 1600,
+  "h": 1063,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "tim-sertifikat": {
+  "w": 1280,
+  "h": 853,
+  "category": "volunteer",
+  "year": 2025
+ },
+ "mc-acara": {
+  "w": 1500,
+  "h": 1000,
+  "category": "volunteer",
+  "year": 2024
+ },
+ "kegiatan-lapangan": {
+  "w": 960,
+  "h": 1280,
+  "category": "volunteer",
+  "year": 2024
+ },
+ "kelas-lepkom": {
+  "w": 1600,
+  "h": 900,
+  "category": "teaching",
+  "year": 2026
+ },
+ "lepkom-foto-kelas": {
+  "w": 1280,
+  "h": 960,
+  "category": "teaching",
+  "year": 2026
+ },
+ "lepkom-tim-asisten": {
+  "w": 960,
+  "h": 1280,
+  "category": "teaching",
+  "year": 2024
+ },
+ "lepkom-suasana-lab": {
+  "w": 720,
+  "h": 1280,
+  "category": "teaching",
+  "year": 2024
+ },
+ "praktisi-mengajar-ai": {
+  "w": 531,
+  "h": 942,
+  "category": "teaching",
+  "year": 2024
+ },
+ "projects/siagas-render": {
+  "w": 406,
+  "h": 393
+ },
+ "projects/siagas-sensor": {
+  "w": 1400,
+  "h": 788
+ },
+ "projects/siagas-poster": {
+  "w": 720,
+  "h": 1280
+ },
+ "projects/petrug-hackathon": {
+  "w": 849,
+  "h": 1200
+ },
+ "brand/potret-merah": {
+  "w": 733,
+  "h": 1100
+ },
+ "brand/potret-kerja": {
+  "w": 900,
+  "h": 1200
+ },
+ "projects/eraport-landing": {
+  "w": 1280,
+  "h": 800
+ }
+}

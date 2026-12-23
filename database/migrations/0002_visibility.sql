@@ -1,0 +1,9 @@
+ALTER TABLE profile_link ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE profile_stat ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE project ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE experience ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE focus_area ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE achievement ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE skill_group ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE organization ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
+ALTER TABLE gallery_item ADD COLUMN published INTEGER NOT NULL DEFAULT 1 CHECK(published IN (0,1));
