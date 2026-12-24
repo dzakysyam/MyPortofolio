@@ -313,11 +313,29 @@ export default function Hero({
               onClick={interact}
             >
               {flip ? (
-                <span>
-                  {p.fullName}
-                  <br />
-                  {p.roles.join(' / ')}
-                </span>
+                <>
+                  <span className="print-header">
+                    <b className="badge-name">
+                      <img alt="" src="/mark.svg" />
+                      {p.shortName}
+                    </b>{' '}
+                    <small>TECH / DATA</small>
+                  </span>
+                  <span className="print-back-mark">
+                    <img alt="" src="/mark.svg" />
+                  </span>
+                  <span className="print-stats">
+                    {p.stats.slice(0, 4).map((s, i) => (
+                      <span key={i}>
+                        <b>{s.value}</b>
+                        <small>{s.label}</small>
+                      </span>
+                    ))}
+                  </span>
+                  <span className="print-footer">
+                    <span className="full-bar" />
+                  </span>
+                </>
               ) : (
                 <>
                   <span className="print-header">
@@ -344,13 +362,7 @@ export default function Hero({
             </button>
           )}
           {gl && (
-            <Fallback
-              fallback={
-                <button onClick={() => loaded(false)}>
-                  {t('Lihat kartu', 'Show card')}
-                </button>
-              }
-            >
+            <Fallback fallback={null}>
               <Suspense fallback={null}>
                 <Lanyard {...{ p, visible, flip, turn, loaded }} />
               </Suspense>
