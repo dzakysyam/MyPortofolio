@@ -1,6 +1,20 @@
 // Tambah sertifikat: simpan gambar di public/media/certificates lalu tambah satu baris di sini
 export const certificates = [
   {
+    image: '/media/certificates/gdgoc-itb-stack-2026.webp',
+    id: 'Semifinalis STACK GDGoC ITB Hackathon 2026',
+    en: 'STACK GDGoC ITB Hackathon 2026 Semifinalist',
+    issuer: 'GDGoC ITB',
+    year: '2026',
+  },
+  {
+    image: '/media/certificates/technofair-ctf-2025.webp',
+    id: 'Juara 2 Capture The Flag TechnoFair 12.0',
+    en: '2nd Champion Capture The Flag TechnoFair 12.0',
+    issuer: 'BEM FIKTI UG',
+    year: '2025',
+  },
+  {
     image: '/media/certificates/kemenkeu-magang.webp',
     id: 'Sertifikat Magang',
     en: 'Internship Certificate',
