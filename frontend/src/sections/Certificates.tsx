@@ -44,7 +44,10 @@ export default function Certificates({ t }: { t: Translate }) {
               </span>
               <b>{t(c.id, c.en)}</b>
               <small>
-                {c.issuer} / {c.year}
+                {c.issuer === 'Universitas Gunadarma'
+                  ? t('Universitas Gunadarma', 'Gunadarma University')
+                  : c.issuer}{' '}
+                / {c.year}
               </small>
             </button>
           )
