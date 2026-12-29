@@ -5,7 +5,7 @@ import {
   jsonError,
   loadKbDocs,
   type ExtractedRequirement,
-} from '../_lib/syamAi.js'
+} from '../_lib/syamAi'
 
 export async function POST(request: Request): Promise<Response> {
   let body: { description?: string; lang?: string }

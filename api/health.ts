@@ -1,4 +1,4 @@
-import { getGeminiConfig, loadKbDocs } from '../_lib/syamAi.js'
+import { getGeminiConfig, loadKbDocs } from './_lib/syamAi'
 
 export async function GET(): Promise<Response> {
   const { apiKey, model } = getGeminiConfig()

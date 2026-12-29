@@ -8,7 +8,7 @@ import {
   retrieve,
   toCitation,
   type ChatMessage,
-} from '../_lib/syamAi.js'
+} from '../_lib/syamAi'
 
 export async function POST(request: Request): Promise<Response> {
   let body: { message?: string; history?: ChatMessage[]; lang?: string }
