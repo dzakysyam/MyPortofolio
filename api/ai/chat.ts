@@ -1,5 +1,6 @@
 import {
   buildChatSystemPrompt,
+  containsSensitiveLeak,
   getGeminiConfig,
   isPromptInjection,
   jsonError,
@@ -32,7 +33,12 @@ export async function POST(request: Request): Promise<Response> {
   const sseEvent = (event: string, data: unknown) =>
     encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
 
-  if (isPromptInjection(msg)) {
+  const rawHistory = Array.isArray(body.history) ? body.history.slice(-6) : []
+  const historyHasInjection = rawHistory.some(
+    (m) => m && typeof m.content === 'string' && isPromptInjection(m.content),
+  )
+
+  if (isPromptInjection(msg) || historyHasInjection) {
     const stream = new ReadableStream({
       start(controller) {
         controller.enqueue(sseEvent('sources', []))
@@ -61,15 +67,14 @@ export async function POST(request: Request): Promise<Response> {
   const citations = retrievedDocs.map(toCitation)
 
   const systemPrompt = buildChatSystemPrompt(lang, retrievedDocs)
-  const history = Array.isArray(body.history) ? body.history.slice(-8) : []
   const contents = [
-    ...history
+    ...rawHistory
       .filter((m) => m && typeof m.content === 'string' && m.content.trim())
       .map((m) => ({
         role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content.slice(0, 1200) }],
+        parts: [{ text: m.content.slice(0, 800) }],
       })),
-    { role: 'user', parts: [{ text: msg }] },
+    { role: 'user', parts: [{ text: `<user_question>\n${msg}\n</user_question>` }] },
   ]
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
@@ -102,6 +107,7 @@ export async function POST(request: Request): Promise<Response> {
       const reader = upstream.body!.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
+      let emitted = ''
 
       try {
         while (true) {
@@ -127,6 +133,15 @@ export async function POST(request: Request): Promise<Response> {
                 if (part.text) {
                   const safeChunk = part.text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/[—–]/g, ',')
                   if (safeChunk) {
+                    emitted += safeChunk
+                    if (containsSensitiveLeak(emitted)) {
+                      controller.enqueue(
+                        sseEvent('delta', { text: '\n' + refusalText(lang) }),
+                      )
+                      controller.enqueue(sseEvent('done', { ok: true }))
+                      controller.close()
+                      return
+                    }
                     controller.enqueue(sseEvent('delta', { text: safeChunk }))
                   }
                 }
