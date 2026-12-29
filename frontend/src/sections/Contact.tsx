@@ -125,14 +125,7 @@ export default function Contact({
         {isOpen && (
           <Modal title={t('Kontak', 'Contact')} close={() => open(false)}>
             {state === 'sent' ? (
-              <div
-                style={{
-                  padding: '64px 16px 32px',
-                  display: 'grid',
-                  placeItems: 'center',
-                  overflow: 'visible',
-                }}
-              >
+              <div className="contact-sent">
                 <DartSendButton
                   autoPlayOnMount
                   theme={
@@ -146,6 +139,12 @@ export default function Contact({
                   sentLabel={t('Pesan terkirim', 'Message sent')}
                   holdMs={4000}
                 />
+                <p className="contact-sent-note">
+                  {t(
+                    'Terima kasih, pesan Anda sudah diteruskan',
+                    'Thanks, your message has been delivered',
+                  )}
+                </p>
               </div>
             ) : (
               <form className="contact" onSubmit={submit}>

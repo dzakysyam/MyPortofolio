@@ -342,6 +342,21 @@ dialog::backdrop {
   padding: 65px 6% 42px;
   width: min(94vw, 720px);
 }
+.contact-sent {
+  width: min(92vw, 460px);
+  min-height: 250px;
+  padding: 74px 28px 44px;
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  text-align: center;
+  overflow: hidden;
+}
+.contact-sent-note {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 32ch;
+}
 .case h2 {
   font-size: clamp(36px, 4vw, 68px);
   margin-bottom: 24px;
