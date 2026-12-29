@@ -2,11 +2,10 @@ import { useState, useEffect, useRef } from 'react'
 import {
   ArrowUpRight,
   make,
-  Moon,
-  Sun,
   Volume2,
   VolumeX,
 } from '../lib/icons'
+import { AnimatedThemeToggler } from './AnimatedThemeToggler'
 import { jump, sections } from '../lib/smooth'
 import type { Lang, Translate } from '../api/types'
 const Stack = make('m12 3 9 5-9 5-9-5zM3 13l9 5 9-5')
@@ -86,13 +85,11 @@ export default function Header({
           >
             {audio ? <Volume2 /> : <VolumeX />}
           </button>
-          <button
-            aria-label={t('Ganti tema', 'Switch theme')}
-            aria-pressed={night}
-            onClick={toggle}
-          >
-            {night ? <Sun /> : <Moon />}
-          </button>
+          <AnimatedThemeToggler
+            theme={night ? 'dark' : 'light'}
+            onThemeChange={toggle}
+            label={t('Ganti tema', 'Switch theme')}
+          />
           <a
             className="pill outline"
             href="#contact"

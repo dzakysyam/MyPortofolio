@@ -174,7 +174,15 @@ export default function AskSyam({ lang, t }: { lang: Lang; t: Translate }) {
       <div className="syam-ai-chat-head">
         <div className="syam-ai-brand">
           <span className="syam-ai-avatar" aria-hidden="true">
-            <img src="/mark.svg" alt="" />
+            <svg
+              viewBox="0 0 40 40"
+              fill="none"
+              stroke="#d7261e"
+              strokeWidth="6.4"
+              strokeLinejoin="miter"
+            >
+              <path d="M16 8 4 20l12 12M24 8l12 12-12 12" />
+            </svg>
           </span>
           <div>
             <strong>Ask Syam</strong>

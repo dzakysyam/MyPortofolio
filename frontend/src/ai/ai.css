@@ -123,6 +123,23 @@
   font-weight: 600;
   color: var(--muted);
   min-height: 36px;
+  transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+.syam-ai-tabs button:active {
+  transform: scale(0.97);
+}
+.syam-ai-pane {
+  animation: syam-pane-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes syam-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .syam-ai-tabs button[aria-selected='true'] {
   background: var(--ink);
@@ -163,9 +180,11 @@
   place-items: center;
   flex-shrink: 0;
 }
-.syam-ai-avatar img {
+.syam-ai-avatar img,
+.syam-ai-avatar svg {
   width: 22px;
   height: 22px;
+  display: block;
 }
 .syam-ai-brand strong {
   display: block;

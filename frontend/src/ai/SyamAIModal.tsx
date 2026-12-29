@@ -50,11 +50,20 @@ export default function SyamAIModal({
           </button>
         </div>
         <div className="syam-ai-panel">
-          {tab === 'ask' ? (
+          <div
+            className="syam-ai-pane"
+            hidden={tab !== 'ask'}
+            style={{ display: tab === 'ask' ? 'block' : 'none' }}
+          >
             <AskSyam lang={lang} t={t} />
-          ) : (
+          </div>
+          <div
+            className="syam-ai-pane"
+            hidden={tab !== 'match'}
+            style={{ display: tab === 'match' ? 'block' : 'none' }}
+          >
             <JobMatchOrb lang={lang} t={t} />
-          )}
+          </div>
         </div>
       </div>
     </Modal>
