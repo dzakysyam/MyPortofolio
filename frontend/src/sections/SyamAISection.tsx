@@ -47,7 +47,6 @@ export default function SyamAISection({
               'AI assistant that answers questions about experience, skills, and projects from verified portfolio evidence',
             )}
           </p>
-          <span className="syam-ai-badge">RAG · LLM · Citations</span>
         </button>
 
         <button
@@ -69,7 +68,6 @@ export default function SyamAISection({
               'Analyzes job descriptions and scores competency fit against verified portfolio evidence deterministically',
             )}
           </p>
-          <span className="syam-ai-badge">NLP · Semantic Search · Scoring</span>
         </button>
       </div>
     </section>
