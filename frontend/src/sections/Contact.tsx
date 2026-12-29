@@ -2,7 +2,7 @@ import { useState, useEffect, type FormEvent } from 'react'
 import { ArrowUpRight, ArrowUp, Copy, Check } from '../lib/icons'
 import type { Profile, Lang, Translate } from '../api/types'
 import { Modal } from '../lib/ui'
-import DartSendButton from '../components/DartSendButton'
+import { Alert, CircleCheckIcon } from '../components/Alert'
 export default function Contact({
   profile: p,
   lang,
@@ -126,25 +126,16 @@ export default function Contact({
           <Modal title={t('Kontak', 'Contact')} close={() => open(false)}>
             {state === 'sent' ? (
               <div className="contact-sent">
-                <DartSendButton
-                  autoPlayOnMount
-                  theme={
-                    typeof document !== 'undefined' &&
-                    document.documentElement.dataset.theme === 'dark'
-                      ? 'dark'
-                      : 'light'
-                  }
-                  label={t('Kirim', 'Send')}
-                  ariaLabel={t('Kirim pesan', 'Send message')}
-                  sentLabel={t('Pesan terkirim', 'Message sent')}
-                  holdMs={4000}
-                />
-                <p className="contact-sent-note">
-                  {t(
-                    'Terima kasih, pesan Anda sudah diteruskan',
-                    'Thanks, your message has been delivered',
-                  )}
-                </p>
+                <Alert
+                  variant="success"
+                  size="lg"
+                  layout="row"
+                  icon={<CircleCheckIcon size={18} />}
+                >
+                  <p className="ui-alert-text">
+                    {t('Pesan terkirim!', 'Message sent successfully!')}
+                  </p>
+                </Alert>
               </div>
             ) : (
               <form className="contact" onSubmit={submit}>

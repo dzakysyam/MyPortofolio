@@ -343,19 +343,75 @@ dialog::backdrop {
   width: min(94vw, 720px);
 }
 .contact-sent {
-  width: min(92vw, 460px);
-  min-height: 250px;
-  padding: 74px 28px 44px;
-  display: grid;
-  place-items: center;
-  gap: 16px;
-  text-align: center;
+  width: min(92vw, 440px);
+  padding: 62px 24px 26px;
   overflow: hidden;
 }
-.contact-sent-note {
+.ui-alert {
+  position: relative;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.ui-alert[data-size='sm'] {
+  padding: 12px 16px;
+}
+.ui-alert[data-size='lg'] {
+  padding: 16px;
+}
+.ui-alert[data-variant='success'] {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+.ui-alert[data-variant='success'] .ui-alert-icon {
+  color: #10b981;
+}
+.ui-alert[data-variant='warning'] {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #d97706;
+}
+.ui-alert[data-variant='error'] {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #dc2626;
+}
+.ui-alert[data-variant='info'] {
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #2563eb;
+}
+.ui-alert-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ui-alert-main {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ui-alert-complex {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.ui-alert-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+.ui-alert-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ui-alert-text {
   font-size: 14px;
-  color: var(--muted);
-  max-width: 32ch;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ui-alert-action {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 .case h2 {
   font-size: clamp(36px, 4vw, 68px);
