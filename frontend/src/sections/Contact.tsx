@@ -3,6 +3,7 @@ import { ArrowUpRight, ArrowUp, Copy, Check } from '../lib/icons'
 import type { Profile, Lang, Translate } from '../api/types'
 import { Modal } from '../lib/ui'
 import { Alert, CircleCheckIcon } from '../components/Alert'
+import DartSendButton from '../components/DartSendButton'
 export default function Contact({
   profile: p,
   lang,
@@ -15,6 +16,7 @@ export default function Contact({
   const [isOpen, open] = useState(false),
     [copy, copied] = useState(false),
     [state, set] = useState(''),
+    [dartDone, setDartDone] = useState(false),
     [clock, now] = useState(Date.now())
   useEffect(() => {
     const timer = setInterval(() => now(Date.now()), 15000)
@@ -74,6 +76,7 @@ export default function Contact({
           onClick={() => {
             open(true)
             set('')
+            setDartDone(false)
           }}
         >
           {t('Hubungi', 'Get in')} <em>{t('saya', 'touch')}</em> <ArrowUpRight />
@@ -126,16 +129,35 @@ export default function Contact({
           <Modal title={t('Kontak', 'Contact')} close={() => open(false)}>
             {state === 'sent' ? (
               <div className="contact-sent">
-                <Alert
-                  variant="success"
-                  size="lg"
-                  layout="row"
-                  icon={<CircleCheckIcon size={18} />}
-                >
-                  <p className="ui-alert-text">
-                    {t('Pesan terkirim!', 'Message sent successfully!')}
-                  </p>
-                </Alert>
+                {dartDone ? (
+                  <Alert
+                    variant="success"
+                    size="lg"
+                    layout="row"
+                    icon={<CircleCheckIcon size={18} />}
+                  >
+                    <p className="ui-alert-text">
+                      {t('Pesan terkirim!', 'Message sent successfully!')}
+                    </p>
+                  </Alert>
+                ) : (
+                  <div className="contact-sent-dart">
+                    <DartSendButton
+                      autoPlayOnMount
+                      theme={
+                        typeof document !== 'undefined' &&
+                        document.documentElement.dataset.theme === 'dark'
+                          ? 'dark'
+                          : 'light'
+                      }
+                      label={t('Kirim', 'Send')}
+                      ariaLabel={t('Kirim pesan', 'Send message')}
+                      sentLabel={t('Terkirim', 'Sent')}
+                      holdMs={700}
+                      onComplete={() => setDartDone(true)}
+                    />
+                  </div>
+                )}
               </div>
             ) : (
               <form className="contact" onSubmit={submit}>

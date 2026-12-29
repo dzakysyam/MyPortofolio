@@ -347,6 +347,12 @@ dialog::backdrop {
   padding: 62px 24px 26px;
   overflow: hidden;
 }
+.contact-sent-dart {
+  min-height: 150px;
+  padding: 20px 0 8px;
+  display: grid;
+  place-items: center;
+}
 .ui-alert {
   position: relative;
   border-radius: 12px;
