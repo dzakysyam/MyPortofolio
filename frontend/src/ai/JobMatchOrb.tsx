@@ -614,11 +614,13 @@ export default function JobMatchOrb({ lang, t }: { lang: Lang; t: Translate }) {
     let ac: AbortController | null = null
 
     const snapGeo = (): Geo => {
-      const rw = root.clientWidth || 560
+      const rw =
+        root.clientWidth ||
+        Math.min(560, Math.max(240, window.innerWidth - 64))
       const rh = root.clientHeight || 440
       return {
-        pw: Math.min(540, Math.max(260, rw - 32)),
-        cw: Math.min(560, Math.max(280, rw - 32)),
+        pw: Math.min(540, Math.max(220, rw - 28)),
+        cw: Math.min(560, Math.max(240, rw - 24)),
         H: Math.max(60, rh * 0.3),
         dir: -1,
       }
@@ -887,6 +889,12 @@ export default function JobMatchOrb({ lang, t }: { lang: Lang; t: Translate }) {
       }
     }
     window.addEventListener('resize', onResize)
+    const ro =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => onResize())
+        : null
+    ro?.observe(root)
+    const rafId = window.requestAnimationFrame(onResize)
 
     rtRef.current = {
       start: (text) => void start(text),
@@ -899,6 +907,8 @@ export default function JobMatchOrb({ lang, t }: { lang: Lang; t: Translate }) {
     }
 
     return () => {
+      window.cancelAnimationFrame(rafId)
+      ro?.disconnect()
       window.removeEventListener('resize', onResize)
       mq.removeEventListener('change', onMq)
       window.clearTimeout(timers.current.shake)

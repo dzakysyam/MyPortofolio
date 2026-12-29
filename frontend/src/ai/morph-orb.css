@@ -121,7 +121,7 @@
 }
 
 .mo-actor {
-  --w: 520px;
+  --w: min(520px, calc(100vw - 72px));
   --h: 112px;
   --r: 22px;
   --oGlow: 1;

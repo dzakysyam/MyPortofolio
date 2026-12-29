@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react'
 import { gsap } from 'gsap'
-import { ArrowDownRight, Download, Pause, Play } from '../lib/icons'
+import { ArrowDownRight, Download } from '../lib/icons'
 import { Fallback, useNear } from '../lib/ui'
 import { Brand } from '../lib/brand'
 import { jump } from '../lib/smooth'
@@ -184,7 +184,6 @@ export default function Hero({
   const p = data.profile
   const [flip, turn] = useState(false)
   const [ready, loaded] = useState(false)
-  const [pause, stop] = useState(false)
   const [intro, setIntro] = useState(wantsIntro)
   const { ref, visible } = useNear()
   useLayoutEffect(() => {
@@ -391,17 +390,8 @@ export default function Hero({
       </section>
       <div
         ref={marquee.ref}
-        className={
-          'marquees ' + (pause || !marquee.visible ? 'paused' : '')
-        }
+        className={'marquees ' + (!marquee.visible ? 'paused' : '')}
       >
-        <button
-          className="round"
-          aria-label={pause ? t('Lanjutkan', 'Play') : t('Jeda', 'Pause')}
-          onClick={() => stop(!pause)}
-        >
-          {pause ? <Play /> : <Pause />}
-        </button>
         {[0, 1].map((row) => (
           <div className="marquee" key={row}>
             {[0, 1].map((copy) => (
