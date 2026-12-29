@@ -2,6 +2,7 @@ import { useState, useEffect, type FormEvent } from 'react'
 import { ArrowUpRight, ArrowUp, Copy, Check } from '../lib/icons'
 import type { Profile, Lang, Translate } from '../api/types'
 import { Modal } from '../lib/ui'
+import DartSendButton from '../components/DartSendButton'
 export default function Contact({
   profile: p,
   lang,
@@ -124,7 +125,28 @@ export default function Contact({
         {isOpen && (
           <Modal title={t('Kontak', 'Contact')} close={() => open(false)}>
             {state === 'sent' ? (
-              <h2 className="case">{t('Pesan terkirim', 'Message sent')}</h2>
+              <div
+                style={{
+                  padding: '64px 16px 32px',
+                  display: 'grid',
+                  placeItems: 'center',
+                  overflow: 'visible',
+                }}
+              >
+                <DartSendButton
+                  autoPlayOnMount
+                  theme={
+                    typeof document !== 'undefined' &&
+                    document.documentElement.dataset.theme === 'dark'
+                      ? 'dark'
+                      : 'light'
+                  }
+                  label={t('Kirim', 'Send')}
+                  ariaLabel={t('Kirim pesan', 'Send message')}
+                  sentLabel={t('Pesan terkirim', 'Message sent')}
+                  holdMs={4000}
+                />
+              </div>
             ) : (
               <form className="contact" onSubmit={submit}>
                 <h3>{t('Kirim pesan', 'Get in touch')}</h3>
