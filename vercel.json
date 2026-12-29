@@ -3,6 +3,11 @@
   "installCommand": "cd frontend && npm ci",
   "buildCommand": "cd frontend && VITE_STATIC=true npm run build",
   "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "database/kb/knowledge.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/|data/|media/|fonts/|cv/|assets/).*)",

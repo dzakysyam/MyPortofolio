@@ -1,0 +1,155 @@
+import {
+  buildChatSystemPrompt,
+  getGeminiConfig,
+  isPromptInjection,
+  jsonError,
+  loadKbDocs,
+  refusalText,
+  retrieve,
+  toCitation,
+  type ChatMessage,
+} from '../_lib/syamAi.js'
+
+export async function POST(request: Request): Promise<Response> {
+  let body: { message?: string; history?: ChatMessage[]; lang?: string }
+  try {
+    body = (await request.json()) as {
+      message?: string
+      history?: ChatMessage[]
+      lang?: string
+    }
+  } catch {
+    return jsonError(400, 'validation')
+  }
+
+  const lang = body.lang === 'en' ? 'en' : 'id'
+  const msg = (body.message || '').trim()
+  if (!msg || msg.length > 1500) {
+    return jsonError(400, 'validation')
+  }
+
+  const encoder = new TextEncoder()
+  const sseEvent = (event: string, data: unknown) =>
+    encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)
+
+  if (isPromptInjection(msg)) {
+    const stream = new ReadableStream({
+      start(controller) {
+        controller.enqueue(sseEvent('sources', []))
+        controller.enqueue(sseEvent('delta', { text: refusalText(lang) }))
+        controller.enqueue(sseEvent('done', { ok: true }))
+        controller.close()
+      },
+    })
+    return new Response(stream, {
+      headers: {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-cache, no-transform',
+        Connection: 'keep-alive',
+      },
+    })
+  }
+
+  const { apiKey, model } = getGeminiConfig()
+  if (!apiKey) {
+    return jsonError(503, 'ai_not_configured')
+  }
+
+  const docs = loadKbDocs()
+  const hits = retrieve(docs, msg, 6)
+  const retrievedDocs = hits.map((h) => h.doc)
+  const citations = retrievedDocs.map(toCitation)
+
+  const systemPrompt = buildChatSystemPrompt(lang, retrievedDocs)
+  const history = Array.isArray(body.history) ? body.history.slice(-8) : []
+  const contents = [
+    ...history
+      .filter((m) => m && typeof m.content === 'string' && m.content.trim())
+      .map((m) => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content.slice(0, 1200) }],
+      })),
+    { role: 'user', parts: [{ text: msg }] },
+  ]
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    model,
+  )}:streamGenerateContent?alt=sse`
+
+  const upstream = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents,
+      generationConfig: {
+        temperature: 0.25,
+        maxOutputTokens: 650,
+      },
+    }),
+  })
+
+  if (!upstream.ok || !upstream.body) {
+    return jsonError(502, 'ai_upstream_failed')
+  }
+
+  const stream = new ReadableStream({
+    async start(controller) {
+      controller.enqueue(sseEvent('sources', citations))
+      const reader = upstream.body!.getReader()
+      const decoder = new TextDecoder()
+      let buffer = ''
+
+      try {
+        while (true) {
+          const { value, done } = await reader.read()
+          if (done) break
+          buffer += decoder.decode(value, { stream: true })
+          const lines = buffer.split(/\r?\n/)
+          buffer = lines.pop() ?? ''
+
+          for (const line of lines) {
+            const trimmed = line.trim()
+            if (!trimmed.startsWith('data:')) continue
+            const raw = trimmed.slice(5).trim()
+            if (!raw || raw === '[DONE]') continue
+            try {
+              const parsed = JSON.parse(raw) as {
+                candidates?: Array<{
+                  content?: { parts?: Array<{ text?: string }> }
+                }>
+              }
+              const parts = parsed.candidates?.[0]?.content?.parts || []
+              for (const part of parts) {
+                if (part.text) {
+                  const safeChunk = part.text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/[—–]/g, ',')
+                  if (safeChunk) {
+                    controller.enqueue(sseEvent('delta', { text: safeChunk }))
+                  }
+                }
+              }
+            } catch {
+              /* ignore partial SSE JSON */
+            }
+          }
+        }
+        controller.enqueue(sseEvent('done', { ok: true }))
+      } catch {
+        controller.enqueue(sseEvent('error', { error: 'stream_interrupted' }))
+      } finally {
+        controller.close()
+      }
+    },
+  })
+
+  return new Response(stream, {
+    headers: {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+    },
+  })
+}
