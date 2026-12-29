@@ -10,9 +10,11 @@
   --tl-done: 0.8;
   --tl-timer: 0.75;
 
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
+  max-width: 100%;
   color: var(--tl-color);
   font-family: inherit;
   font-size: var(--tl-font);
@@ -159,8 +161,7 @@
 .thought-line__trace {
   display: grid;
   grid-template-rows: 0fr;
-  width: 0;
-  min-width: 100%;
+  width: 100%;
   transition: grid-template-rows var(--tl-settle) var(--tl-ease-out);
 }
 
@@ -170,19 +171,17 @@
 
 .thought-line__fold {
   min-height: 0;
-  overflow-x: visible;
-  overflow-y: clip;
+  overflow: hidden;
 }
 
 .thought-line__steps {
   display: flex;
   flex-direction: column;
   gap: 0.55em;
-  width: max-content;
+  width: 100%;
   padding: 0.65em 0 0.2em 0.15em;
   font-size: 0.88em;
   font-weight: 400;
-  white-space: nowrap;
 }
 
 .thought-line__step {
