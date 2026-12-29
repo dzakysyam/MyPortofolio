@@ -85,6 +85,7 @@ export const sections = [
   ['certificates', 'Sertifikat', 'Certificates'],
   ['organizations', 'Organisasi', 'Organizations'],
   ['gallery', 'Galeri', 'Gallery'],
+  ['ai', 'Syam AI', 'AI'],
   ['contact', 'Kontak', 'Contact'],
 ]
 

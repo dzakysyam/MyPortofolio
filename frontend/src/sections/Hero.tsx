@@ -134,7 +134,7 @@ function ExpTag({ e, period }: { e: Exp; period: string }) {
     }
   }, [open])
   const mouse = (ev: ReactPointerEvent, v: boolean) => ev.pointerType === 'mouse' && setOpen(v)
-  const color = { '--dot': e.end ? 'var(--muted)' : 'var(--red)' } as CSSProperties
+  const color = { '--dot': e.end ? 'var(--muted)' : '#3f9a4f' } as CSSProperties
   return (
     <span className="exp" ref={wrap} style={color}>
       <button

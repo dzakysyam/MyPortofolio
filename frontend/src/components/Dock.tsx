@@ -19,7 +19,15 @@ const items = [
 ] as const
 
 // Dock bawah untuk ponsel dan tablet, pembesaran ikon mengikuti posisi penunjuk
-export default function Dock({ t, active, menu }: { t: Translate; active: string; menu: () => void }) {
+export default function Dock({
+  t,
+  active,
+  menu,
+}: {
+  t: Translate
+  active: string
+  menu: () => void
+}) {
   const bar = useRef<HTMLElement>(null)
   function grow(x: number | null) {
     bar.current?.querySelectorAll('button').forEach((b) => {
@@ -44,6 +52,23 @@ export default function Dock({ t, active, menu }: { t: Translate; active: string
           <Icon />
         </button>
       ))}
+      <button
+        type="button"
+        className="dock-ai"
+        aria-label="Syam AI"
+        title="Syam AI"
+        aria-current={active === 'ai'}
+        onClick={() => jump('ai')}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2v3" />
+          <circle cx="12" cy="2" r="1" fill="currentColor" stroke="none" />
+          <rect x="4" y="6" width="16" height="12" rx="4" />
+          <path d="M9 12h.01M15 12h.01" strokeWidth="2.6" />
+          <path d="M9.5 15.2c.8.6 1.6.8 2.5.8s1.7-.2 2.5-.8" />
+          <path d="M2 11v2M22 11v2" />
+        </svg>
+      </button>
       <i />
       <button aria-label={t('Semua bagian', 'All sections')} aria-current={!current} onClick={menu}>
         <Stack />

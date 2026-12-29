@@ -1,12 +1,13 @@
 use crate::{
-    admin,
+    admin, ai,
     domain::Contact,
     service::{Shared, digest},
+    waf,
 };
 use axum::{
     Json, Router,
     extract::{ConnectInfo, DefaultBodyLimit, Query, Request, State},
-    http::{HeaderMap, StatusCode, header::*},
+    http::{HeaderMap, HeaderValue, Method, StatusCode, header::*},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -15,6 +16,7 @@ use serde_json::{Value, json};
 use std::{collections::HashMap, net::SocketAddr};
 use tower_http::{
     compression::CompressionLayer,
+    cors::CorsLayer,
     services::{ServeDir, ServeFile},
 };
 pub struct Failure(pub StatusCode, pub &'static str);
@@ -42,7 +44,16 @@ pub fn invalid() -> Failure {
 }
 async fn health(State(s): State<Shared>) -> Api {
     sqlx::query("SELECT 1").execute(&s.db).await?;
-    Ok(Json(json!({"status":"ok","db":"ok","version":env!("CARGO_PKG_VERSION")})).into_response())
+    Ok(Json(json!({
+        "status": "ok",
+        "db": "ok",
+        "ai": s.config.active_ai_provider().is_some(),
+        "ai_provider": s.config.active_ai_provider(),
+        "waf": true,
+        "waf_mode": format!("{:?}", s.config.waf_mode).to_ascii_lowercase(),
+        "version": env!("CARGO_PKG_VERSION")
+    }))
+    .into_response())
 }
 async fn portfolio(
     State(s): State<Shared>,
@@ -130,7 +141,17 @@ async fn security(req: Request, next: Next) -> Response {
 }
 pub fn router(state: Shared) -> Router {
     let web = &state.config.web;
-    let api = Router::new()
+    let origins: Vec<HeaderValue> = state
+        .config
+        .allowed_origins
+        .iter()
+        .filter_map(|o| o.parse::<HeaderValue>().ok())
+        .collect();
+    let cors = CorsLayer::new()
+        .allow_origin(origins)
+        .allow_methods([Method::GET, Method::POST, Method::DELETE, Method::OPTIONS])
+        .allow_headers([CONTENT_TYPE, AUTHORIZATION, ACCEPT]);
+    let api_v1 = Router::new()
         .route("/health", get(health))
         .route("/portfolio", get(portfolio))
         .route(
@@ -139,10 +160,19 @@ pub fn router(state: Shared) -> Router {
         )
         .nest("/admin", admin::routes(state.clone()))
         .fallback(|| async { (StatusCode::NOT_FOUND, Json(Value::Null)) });
+    let api_root = Router::new()
+        .route("/health", get(health))
+        .nest("/ai", ai::routes())
+        .nest("/v1", api_v1);
     Router::new()
-        .nest("/api/v1", api)
+        .nest("/api", api_root)
         .nest_service("/uploads", ServeDir::new(&state.config.uploads))
         .fallback_service(ServeDir::new(web).fallback(ServeFile::new(web.join("index.html"))))
+        .layer(middleware::from_fn_with_state(
+            state.clone(),
+            waf::middleware,
+        ))
+        .layer(cors)
         .layer(CompressionLayer::new())
         .layer(middleware::from_fn(security))
         .with_state(state)

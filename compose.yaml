@@ -6,6 +6,13 @@ services:
     environment:
       ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
       IP_HASH_SALT: "${IP_HASH_SALT:-}"
+      AI_PROVIDER: "${AI_PROVIDER:-gemini}"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-3.5-flash-lite}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o-mini}"
+      WAF_MODE: "${WAF_MODE:-enforce}"
+      AI_ALLOWED_ORIGINS: "${AI_ALLOWED_ORIGINS:-https://www.dzakysyam.my.id,https://dzakysyam.my.id}"
     volumes:
       - portfolio_data:/app/data
     stop_signal: SIGINT

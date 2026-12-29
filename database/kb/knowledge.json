@@ -1,0 +1,783 @@
+[
+  {
+    "id": "profile-syam",
+    "category": "profile",
+    "title": "Profile: Muhammad Dzaky Syamhaidar",
+    "url": "https://www.dzakysyam.my.id/#about",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "profile",
+      "ai engineer",
+      "software engineer",
+      "data analyst",
+      "gunadarma",
+      "gpa",
+      "3.80",
+      "informatics"
+    ],
+    "content_id": "Muhammad Dzaky Syamhaidar (Syam), berdomisili di Jakarta, Indonesia. Fokus utama: Software Engineer, AI Engineer, Data Analyst. Berlatar belakang Informatika Universitas Gunadarma dengan minat pada rekayasa perangkat lunak, kecerdasan artifisial, dan analisis data. Berpengalaman pada pengembangan perangkat lunak, pemodelan pembelajaran mesin, dan analisis data untuk mendukung pengambilan keputusan operasional. Statistik terverifikasi: 3,80 (IPK dari 4,00); 1,2% (Proposal teratas PIMNAS 38); 924 (Jam belajar Pijak x IBM); 94 (Nilai capstone AI Engineer).",
+    "content_en": "Muhammad Dzaky Syamhaidar (Syam), based in Jakarta, Indonesia. Core roles: Software Engineer, AI Engineer, Data Analyst. Informatics background from Gunadarma University with interests in software engineering, artificial intelligence, and data analysis. Experienced in software development, machine learning modelling, and data analysis that supports operational decision making. Verified metrics: 3,80 (GPA out of 4.00); 1,2% (Top PIMNAS 38 proposals); 924 (Pijak x IBM learning hours); 94 (AI Engineer capstone score)."
+  },
+  {
+    "id": "focus-data",
+    "category": "focus",
+    "title": "Focus: Real-time data analytics",
+    "url": "https://www.dzakysyam.my.id/#about",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "focus",
+      "data",
+      "real-time data analytics"
+    ],
+    "content_id": "Analitik data real-time: Data operasional diolah otomatis menjadi dashboard dan notifikasi agar keputusan diambil lebih cepat.",
+    "content_en": "Real-time data analytics: Operational data processed into dashboards and alerts for faster decisions."
+  },
+  {
+    "id": "focus-ml",
+    "category": "focus",
+    "title": "Focus: Machine learning for risk mitigation",
+    "url": "https://www.dzakysyam.my.id/#about",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "focus",
+      "ml",
+      "machine learning for risk mitigation"
+    ],
+    "content_id": "Machine learning untuk mitigasi risiko: Model klasifikasi dan peringatan dini untuk mengenali potensi kebocoran, kerusakan pipa, dan transaksi mencurigakan.",
+    "content_en": "Machine learning for risk mitigation: Classification and early warning models that flag leaks, pipeline damage, and suspicious transactions."
+  },
+  {
+    "id": "focus-web",
+    "category": "focus",
+    "title": "Focus: Reliable web systems",
+    "url": "https://www.dzakysyam.my.id/#about",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "focus",
+      "web",
+      "reliable web systems"
+    ],
+    "content_id": "Sistem web yang andal: REST API, autentikasi JWT, dan SSO terintegrasi untuk kebutuhan layanan sekolah dan organisasi.",
+    "content_en": "Reliable web systems: REST APIs, JWT authentication, and integrated SSO for school and organisation services."
+  },
+  {
+    "id": "project-petrug",
+    "category": "project",
+    "title": "Project PETRUG",
+    "url": "https://github.com/dzakysyam/Predictive-Early-Warning-System-for-Pipeline-Integrity-Risk-on-AISI-4145H-Steel",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "petrug",
+      "petrug",
+      "python",
+      "pandas",
+      "scikit-learn",
+      "streamlit"
+    ],
+    "content_id": "Proyek PETRUG (2026, peran: ML engineer): Peringatan dini risiko integritas pipa migas. Proof of concept untuk SKK Migas IOC Digital Hackathon 2026, lolos ke tahap wawancara. Poin utama: Prediksi status pipa baja AISI 4145H dari dinamika tekanan dan aliran; Akurasi enam model: Random Forest 0,983, SVM 0,979, Gradient Boosting 0,975, KNN 0,966, Decision Tree 0,950, Logistic Regression 0,913; Klasifikasi Normal, Warning, dan Critical pada dataset sintetis sekitar 1.140 baris; Dashboard Streamlit untuk risk score, confidence, tren, dan riwayat alert. Teknologi: Python, Pandas, scikit-learn, Streamlit.",
+    "content_en": "Project PETRUG (2026, role: ML engineer): Early warning for oil pipeline integrity risk. Proof of concept for the SKK Migas IOC Digital Hackathon 2026, reached the interview stage. Key highlights: Predicts AISI 4145H steel pipe status from pressure and flow dynamics; Accuracy of six models: Random Forest 0.983, SVM 0.979, Gradient Boosting 0.975, KNN 0.966, Decision Tree 0.950, Logistic Regression 0.913; Normal, Warning, and Critical classes on a synthetic dataset of about 1,140 rows; Streamlit dashboard for risk score, confidence, trends, and alert history. Tech stack: Python, Pandas, scikit-learn, Streamlit."
+  },
+  {
+    "id": "project-siagas",
+    "category": "project",
+    "title": "Project SiaGas",
+    "url": "https://github.com/dzakysyam/Klasifikasi_tingkat_Risiko_pada_SiaGas",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "siagas",
+      "siagas",
+      "esp32-s3",
+      "mqtt",
+      "python",
+      "tensorflow"
+    ],
+    "content_id": "Proyek SiaGas (2025, peran: Ketua tim dan AI developer): Deteksi kebocoran gas real-time berbasis IoT dan AI. Finalis nasional PIMNAS 38 dan penerima pendanaan PKM-KC 2025. Poin utama: ESP32-S3 dengan sensor MQ-6, MQ-2, MQ-135, BME680, dan PMS5003; Data sensor dikirim lewat MQTT lalu diklasifikasi secara real-time; Memimpin pengembangan model, evaluasi, dan dokumentasi teknis. Teknologi: ESP32-S3, MQTT, Python, TensorFlow.",
+    "content_en": "Project SiaGas (2025, role: Team lead and AI developer): Real-time gas leak detection with IoT and AI. National finalist at PIMNAS 38 and PKM-KC 2025 grant recipient. Key highlights: ESP32-S3 with MQ-6, MQ-2, MQ-135, BME680, and PMS5003 sensors; Sensor data streamed over MQTT and classified in real time; Led model development, evaluation, and technical documentation. Tech stack: ESP32-S3, MQTT, Python, TensorFlow."
+  },
+  {
+    "id": "project-humanis-insight",
+    "category": "project",
+    "title": "Project Humanis Insight",
+    "url": "https://github.com/dzakysyam/Humanis-Insight-2026-2027",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "humanis-insight",
+      "humanis insight",
+      "next.js",
+      "typescript",
+      "postgresql",
+      "prisma",
+      "oidc"
+    ],
+    "content_id": "Proyek Humanis Insight (2026, peran: Project manager Kelompok 1): SSO dan ekosistem aplikasi SMK Tiara Nusa One. Proyek P3L yang menyatukan aplikasi sekolah di bawah satu login. Poin utama: Identity provider OIDC dengan PKCE untuk semua aplikasi bidang; eRapor, Presta dengan presensi QR, Sentra-TU, Tracer Study, E-Point, RIASEC; Akses per peran untuk guru, BK, wali kelas, dan siswa. Teknologi: Next.js, TypeScript, PostgreSQL, Prisma, OIDC.",
+    "content_en": "Project Humanis Insight (2026, role: Project manager, Group 1): SSO and app ecosystem for SMK Tiara Nusa One. P3L project that puts the school's apps behind a single login. Key highlights: OIDC identity provider with PKCE for every department app; eRapor, Presta with QR attendance, Sentra-TU, Tracer Study, E-Point, RIASEC; Role based access for teachers, counselors, homeroom teachers, and students. Tech stack: Next.js, TypeScript, PostgreSQL, Prisma, OIDC."
+  },
+  {
+    "id": "project-monitoring-kemenkeu",
+    "category": "project",
+    "title": "Project Monitor Instagram Real-time",
+    "url": "https://github.com/dzakysyam/MonitorInstagramReal-time",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "monitoring-kemenkeu",
+      "monitor instagram real-time",
+      "python",
+      "graph api",
+      "cron",
+      "telegram"
+    ],
+    "content_id": "Proyek Monitor Instagram Real-time (2026, peran: Software engineer magang): Pipeline data dan notifikasi untuk tim internal. Dibangun selama magang di Kementerian Keuangan. Poin utama: Instagram Graph API sebagai sumber data; Cron job untuk pengambilan dan pengolahan berkala; Insight dikirim ke dashboard dan bot Telegram. Teknologi: Python, Graph API, Cron, Telegram.",
+    "content_en": "Project Monitor Instagram Real-time (2026, role: Software engineering intern): Data pipeline and alerts for an internal team. Built during the Ministry of Finance internship. Key highlights: Instagram Graph API as the data source; Cron jobs for scheduled collection and processing; Insights delivered to a dashboard and a Telegram bot. Tech stack: Python, Graph API, Cron, Telegram."
+  },
+  {
+    "id": "project-fraud-detection",
+    "category": "project",
+    "title": "Project Bank Fraud Detection",
+    "url": "https://github.com/dzakysyam/Bank-Fraud-Detection-with-Unsupervised-and-Supervised-Learning",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "fraud-detection",
+      "bank fraud detection",
+      "python",
+      "scikit-learn",
+      "pandas",
+      "joblib"
+    ],
+    "content_id": "Proyek Bank Fraud Detection (2026, peran: Pengembang tunggal): Deteksi risiko transaksi dengan unsupervised dan supervised learning. Pipeline Python dari preprocessing sampai model siap pakai. Poin utama: Clustering K-Means lalu klasifikasi Decision Tree dan Random Forest; Validasi PCA dan tuning GridSearchCV; Artefak model disimpan dengan joblib. Teknologi: Python, scikit-learn, Pandas, joblib.",
+    "content_en": "Project Bank Fraud Detection (2026, role: Solo developer): Transaction risk detection with unsupervised and supervised learning. Python pipeline from preprocessing to a ready model. Key highlights: K-Means clustering followed by Decision Tree and Random Forest classifiers; PCA validation and GridSearchCV tuning; Model artifacts saved with joblib. Tech stack: Python, scikit-learn, Pandas, joblib."
+  },
+  {
+    "id": "project-madi",
+    "category": "project",
+    "title": "Project MaDi",
+    "url": "https://github.com/dzakysyam/MaDi-Mahasiswa_Disabilitas-",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "madi",
+      "madi",
+      "java",
+      "swing",
+      "spring",
+      "hibernate"
+    ],
+    "content_id": "Proyek MaDi (2026, peran: Pengembang tunggal): Pengumuman kampus yang ramah aksesibilitas. Aplikasi desktop yang menyusun pengumuman kampus menjadi kartu informasi yang jelas. Poin utama: Tambah, lihat, ubah, dan hapus pengumuman; Tampilan menyesuaikan kebutuhan akses pengguna. Teknologi: Java, Swing, Spring, Hibernate.",
+    "content_en": "Project MaDi (2026, role: Solo developer): Accessible campus announcements. A desktop app that turns campus announcements into clear information cards. Key highlights: Create, read, update, and delete announcements; Interface adapts to the reader's access needs. Tech stack: Java, Swing, Spring, Hibernate."
+  },
+  {
+    "id": "project-aplikasi-mahasiswa",
+    "category": "project",
+    "title": "Project AplikasiMahasiswa",
+    "url": "https://github.com/dzakysyam/AplikasiMahasiswa",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "aplikasi-mahasiswa",
+      "aplikasimahasiswa",
+      "java",
+      "spring",
+      "hibernate",
+      "mysql"
+    ],
+    "content_id": "Proyek AplikasiMahasiswa (2026, peran: Pengembang tunggal): Pengelolaan data mahasiswa dengan arsitektur berlapis. Aplikasi desktop praktikum untuk mengelola data mahasiswa. Poin utama: Lapisan model, DAO, service, controller, dan view; Hibernate, Spring AOP untuk logging, dan MySQL. Teknologi: Java, Spring, Hibernate, MySQL.",
+    "content_en": "Project AplikasiMahasiswa (2026, role: Solo developer): Student data management with a layered architecture. A practicum desktop app for managing student records. Key highlights: Model, DAO, service, controller, and view layers; Hibernate, Spring AOP logging, and MySQL. Tech stack: Java, Spring, Hibernate, MySQL."
+  },
+  {
+    "id": "project-q-learning-saham",
+    "category": "project",
+    "title": "Project Q-Learning Saham",
+    "url": "https://github.com/dzakysyam/AI-driven_Stock-Market-Prediction-with-Q-Learning",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "q-learning-saham",
+      "q-learning saham",
+      "python",
+      "openai gym",
+      "numpy",
+      "pandas",
+      "yfinance",
+      "matplotlib"
+    ],
+    "content_id": "Proyek Q-Learning Saham (2026, peran: Pengembang tunggal): Keputusan beli, jual, dan tahan dari data historis. Agen reinforcement learning Q-Learning di lingkungan trading OpenAI Gym untuk memaksimalkan profit pada data saham historis. Poin utama: Lingkungan trading kustom berbasis OpenAI Gym dengan tiga aksi: beli, jual, dan tahan; Dilatih pada data harga saham historis (AAPL) via yfinance dengan sistem reward berbasis profit dan loss; Visualisasi performa agen dan kurva pembelajaran dengan Matplotlib dan scikit-learn. Teknologi: Python, OpenAI Gym, NumPy, Pandas, yfinance, Matplotlib.",
+    "content_en": "Project Q-Learning Saham (2026, role: Solo developer): Buy, sell, and hold decisions from historical prices. Q-Learning reinforcement learning agent in a custom OpenAI Gym trading environment to optimize buy, sell, and hold decisions on historical stock data. Key highlights: Custom stock trading environment built with OpenAI Gym supporting buy, sell, and hold actions; Trained on historical stock price data (AAPL) via yfinance with a profit-and-loss reward system; Agent performance tracking and visualizations built with Matplotlib and scikit-learn. Tech stack: Python, OpenAI Gym, NumPy, Pandas, yfinance, Matplotlib."
+  },
+  {
+    "id": "project-smartfan",
+    "category": "project",
+    "title": "Project Smartfan IoT",
+    "url": "https://github.com/dzakysyam/SmartFan-IoT-MobileApp",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "smartfan",
+      "smartfan iot",
+      "iot",
+      "mqtt",
+      "flutter",
+      "dart"
+    ],
+    "content_id": "Proyek Smartfan IoT (2024, peran: Anggota tim): Kipas pintar dengan kontrol dari aplikasi. Aplikasi mobile Flutter dan sistem IoT berbasis MQTT untuk pemantauan serta kendali kipas pintar jarak jauh; mewakili jurusan Informatika di pameran teknologi BEM FTI UG. Poin utama: Aplikasi mobile Flutter yang terhubung real-time ke broker/server MQTT; Kontrol kecepatan kipas dan nyala/mati perangkat secara jarak jauh; Pemantauan status perangkat langsung dari aplikasi sebagai perwakilan Informatika di pameran BEM FTI UG. Teknologi: IoT, MQTT, Flutter, Dart.",
+    "content_en": "Project Smartfan IoT (2024, role: Team member): Smart fan controlled from a mobile app. Flutter mobile app and MQTT-based IoT system for remote fan monitoring and speed control; represented Informatics at the BEM FTI UG tech exhibition. Key highlights: Flutter mobile application connected in real time to an MQTT broker/server; Remote fan speed adjustment and power control; Live device status monitoring showcased for Informatics at the BEM FTI UG tech exhibition. Tech stack: IoT, MQTT, Flutter, Dart."
+  },
+  {
+    "id": "project-furap-ai",
+    "category": "project",
+    "title": "Project FURAP-AI",
+    "url": "https://github.com/dzakysyam/Sistem-Rekomendasi-Destinasi-Wisata-dan-Itinerary-Planner",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "project",
+      "furap-ai",
+      "furap-ai",
+      "python",
+      "tensorflow",
+      "scikit-learn",
+      "streamlit",
+      "docker",
+      "grafana"
+    ],
+    "content_id": "Proyek FURAP-AI (2026, peran: AI & ML engineer): Sistem rekomendasi destinasi wisata dan perencana itinerary dengan ML & CNN. Capstone project bertema AI for Smart Tourism Experience yang menggabungkan Machine Learning untuk rekomendasi serta budgeting perjalanan dan Deep Learning (CNN) untuk pengenalan destinasi dari gambar. Poin utama: Rekomendasi destinasi dan itinerary budgeting berdasarkan kategori, budget, durasi, transportasi, dan penginapan dengan TF-IDF, Cosine Similarity, dan KNN; Pengenalan landmark wisata dari unggahan foto menggunakan Convolutional Neural Network (TensorFlow & Keras); Aplikasi web Streamlit terintegrasi Google Maps API, Docker, dan Grafana. Teknologi: Python, TensorFlow, scikit-learn, Streamlit, Docker, Grafana.",
+    "content_en": "Project FURAP-AI (2026, role: AI & ML engineer): Smart tourism destination recommendation and itinerary planner with ML & CNN. Capstone project on AI for Smart Tourism Experience combining Machine Learning for destination recommendation and itinerary budgeting with Deep Learning (CNN) for image-based landmark recognition. Key highlights: Destination recommendation and itinerary budgeting based on category, budget, duration, transport, and lodging using TF-IDF, Cosine Similarity, and KNN; Tourist landmark recognition from uploaded photos using a Convolutional Neural Network (TensorFlow & Keras); Streamlit web app integrated with Google Maps API, Docker, and Grafana. Tech stack: Python, TensorFlow, scikit-learn, Streamlit, Docker, Grafana."
+  },
+  {
+    "id": "exp-kemenkeu",
+    "category": "experience",
+    "title": "Experience: Software Engineer and Data Automation Intern at Kementerian Keuangan Republik Indonesia",
+    "url": "https://www.dzakysyam.my.id/#experience",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "experience",
+      "kemenkeu",
+      "internship",
+      "instagram graph api",
+      "data pipeline",
+      "cron job",
+      "telegram bot",
+      "dashboard"
+    ],
+    "content_id": "Magang Software Engineer dan Data Automation di Kementerian Keuangan Republik Indonesia (2026-06 - 2026-08): Membangun sistem monitoring data real-time untuk tim internal. Tanggung jawab: Integrasi Instagram Graph API ke pipeline data otomatis; Penjadwalan cron job untuk mengambil, mengolah, dan menyimpan data; Dashboard internal plus notifikasi Telegram untuk insight harian. Teknologi/topik: Instagram Graph API, Data Pipeline, Cron Job, Telegram Bot, Dashboard.",
+    "content_en": "Software Engineer and Data Automation Intern at Kementerian Keuangan Republik Indonesia (2026-06 to 2026-08): Built a real-time data monitoring system for an internal team. Responsibilities: Integrated the Instagram Graph API into an automated data pipeline; Scheduled cron jobs to collect, process, and store data; Internal dashboard plus Telegram alerts for daily insights. Tags: Instagram Graph API, Data Pipeline, Cron Job, Telegram Bot, Dashboard."
+  },
+  {
+    "id": "exp-pijak-ibm",
+    "category": "experience",
+    "title": "Experience: AI Engineer Learning Path at Pijak x IBM SkillsBuild",
+    "url": "https://www.dzakysyam.my.id/#experience",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "experience",
+      "pijak-ibm",
+      "program",
+      "python",
+      "tensorflow",
+      "machine learning",
+      "deep learning",
+      "mlops"
+    ],
+    "content_id": "AI Engineer Learning Path di Pijak x IBM SkillsBuild (2026-02 - 2026-05): Lulus penuh dengan proyek akhir selesai. Tanggung jawab: Machine learning klasifikasi, regresi, dan clustering pada data tabular; Deep learning untuk teks dan gambar, nilai 92; Sistem ML end-to-end dengan automatic re-training, nilai capstone 94. Teknologi/topik: Python, TensorFlow, Machine Learning, Deep Learning, MLOps.",
+    "content_en": "AI Engineer Learning Path at Pijak x IBM SkillsBuild (2026-02 to 2026-05): Graduated in full with the final project completed. Responsibilities: Classification, regression, and clustering on tabular data; Deep learning for text and images, scored 92; End-to-end ML system with automatic re-training, capstone scored 94. Tags: Python, TensorFlow, Machine Learning, Deep Learning, MLOps."
+  },
+  {
+    "id": "exp-sxc",
+    "category": "experience",
+    "title": "Experience: Backend Developer Intern at StudentsxCEOs International Summit",
+    "url": "https://www.dzakysyam.my.id/#experience",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "experience",
+      "sxc",
+      "internship",
+      "rest api",
+      "mysql",
+      "jwt",
+      "postman"
+    ],
+    "content_id": "Magang Backend Developer di StudentsxCEOs International Summit (2025-07 - 2026-02): Staff of Information and Technology untuk SxC International Summit 2025. Tanggung jawab: Pengujian dan debugging API memakai Postman; Merancang dan mengelola database MySQL; Autentikasi berbasis JWT untuk akses data yang aman. Teknologi/topik: REST API, MySQL, JWT, Postman.",
+    "content_en": "Backend Developer Intern at StudentsxCEOs International Summit (2025-07 to 2026-02): Staff of Information and Technology for SxC International Summit 2025. Responsibilities: API testing and debugging with Postman; Designed and managed MySQL databases; JWT based authentication for secure data access. Tags: REST API, MySQL, JWT, Postman."
+  },
+  {
+    "id": "exp-lepkom",
+    "category": "experience",
+    "title": "Experience: Computer Lab Assistant at Lepkom Gunadarma University",
+    "url": "https://www.dzakysyam.my.id/#experience",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "experience",
+      "lepkom",
+      "teaching",
+      "mysql",
+      "ssms",
+      "go",
+      "mentoring"
+    ],
+    "content_id": "Asisten Laboratorium Komputer di Lepkom Universitas Gunadarma (2024-01 - sekarang): Membimbing praktikum mahasiswa di Laboratorium Lepkom. Tanggung jawab: Query, filtering, dan pengelolaan dataset dengan MySQL dan SSMS; Akses data berbasis API dengan Go; Membantu kasus nyata di basis data, jaringan, web, dan AI. Teknologi/topik: MySQL, SSMS, Go, Mentoring.",
+    "content_en": "Computer Lab Assistant at Lepkom Gunadarma University (2024-01 to present): Tutoring student practicum sessions at the Lepkom Laboratory. Responsibilities: Querying, filtering, and dataset management with MySQL and SSMS; API based data access with Go; Real cases in databases, networking, web, and AI. Tags: MySQL, SSMS, Go, Mentoring."
+  },
+  {
+    "id": "exp-mitsubishi",
+    "category": "experience",
+    "title": "Experience: Painting Operator at PT Mitsubishi Motors Krama Yudha Indonesia",
+    "url": "https://www.dzakysyam.my.id/#experience",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "experience",
+      "mitsubishi",
+      "work",
+      "analisis data",
+      "control center room",
+      "k3 industri",
+      "sop"
+    ],
+    "content_id": "Operator Painting di PT Mitsubishi Motors Krama Yudha Indonesia (2022-01 - 2023-12): Berorientasi pada data produksi, dengan pemahaman Control Center Room, K3 industri, dan kepatuhan terhadap SOP. Tanggung jawab: Melakukan analisis data pada proses produksi; Mempelajari cara kerja Control Center Room; Memahami Keselamatan dan Kesehatan Kerja (K3) industri; Selalu menaati Standar Operasional Prosedur (SOP) saat mengoperasikan robot dan mesin painting; Memantau monitor ALC dan barcode untuk pelacakan produksi. Teknologi/topik: Analisis Data, Control Center Room, K3 Industri, SOP.",
+    "content_en": "Painting Operator at PT Mitsubishi Motors Krama Yudha Indonesia (2022-01 to 2023-12): Focused on production data, with an understanding of Control Center Room work, industrial safety, and SOP discipline. Responsibilities: Analysed data from the production process; Learned how a Control Center Room operates; Understood industrial occupational health and safety (K3); Followed standard operating procedures when operating painting robots and machines; Monitored ALC screens and barcodes for production tracking. Tags: Analisis Data, Control Center Room, K3 Industri, SOP."
+  },
+  {
+    "id": "skill-lang",
+    "category": "skill",
+    "title": "Skills: Languages",
+    "url": "https://www.dzakysyam.my.id/#tech",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "skill",
+      "lang",
+      "python",
+      "go",
+      "sql",
+      "java",
+      "javascript",
+      "typescript",
+      "html",
+      "css"
+    ],
+    "content_id": "Kelompok keahlian Bahasa pemrograman: Python, Go, SQL, Java, JavaScript, TypeScript, HTML, CSS.",
+    "content_en": "Skill group Languages: Python, Go, SQL, Java, JavaScript, TypeScript, HTML, CSS."
+  },
+  {
+    "id": "skill-ai",
+    "category": "skill",
+    "title": "Skills: AI and data",
+    "url": "https://www.dzakysyam.my.id/#tech",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "skill",
+      "ai",
+      "tensorflow",
+      "scikit-learn",
+      "pandas",
+      "numpy",
+      "nlp",
+      "streamlit",
+      "matplotlib",
+      "seaborn",
+      "grafana"
+    ],
+    "content_id": "Kelompok keahlian AI dan data: TensorFlow, scikit-learn, Pandas, NumPy, NLP, Streamlit, Matplotlib, Seaborn, Grafana.",
+    "content_en": "Skill group AI and data: TensorFlow, scikit-learn, Pandas, NumPy, NLP, Streamlit, Matplotlib, Seaborn, Grafana."
+  },
+  {
+    "id": "skill-backend",
+    "category": "skill",
+    "title": "Skills: Backend and databases",
+    "url": "https://www.dzakysyam.my.id/#tech",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "skill",
+      "backend",
+      "flask",
+      "rest api",
+      "jwt",
+      "mysql",
+      "postgresql",
+      "mongodb",
+      "oracle",
+      "docker",
+      "postman"
+    ],
+    "content_id": "Kelompok keahlian Backend dan database: Flask, REST API, JWT, MySQL, PostgreSQL, MongoDB, Oracle, Docker, Postman.",
+    "content_en": "Skill group Backend and databases: Flask, REST API, JWT, MySQL, PostgreSQL, MongoDB, Oracle, Docker, Postman."
+  },
+  {
+    "id": "skill-iot",
+    "category": "skill",
+    "title": "Skills: IoT",
+    "url": "https://www.dzakysyam.my.id/#tech",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "skill",
+      "iot",
+      "esp32-s3",
+      "mqtt",
+      "sensor fusion"
+    ],
+    "content_id": "Kelompok keahlian IoT: ESP32-S3, MQTT, Sensor fusion.",
+    "content_en": "Skill group IoT: ESP32-S3, MQTT, Sensor fusion."
+  },
+  {
+    "id": "skill-tools",
+    "category": "skill",
+    "title": "Skills: Tools",
+    "url": "https://www.dzakysyam.my.id/#tech",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "skill",
+      "tools",
+      "github",
+      "data studio",
+      "microsoft excel",
+      "jupyter",
+      "google colab",
+      "vs code"
+    ],
+    "content_id": "Kelompok keahlian Alat kerja: GitHub, Data Studio, Microsoft Excel, Jupyter, Google Colab, VS Code.",
+    "content_en": "Skill group Tools: GitHub, Data Studio, Microsoft Excel, Jupyter, Google Colab, VS Code."
+  },
+  {
+    "id": "award-1",
+    "category": "achievement",
+    "title": "Award: National Finalist, PIMNAS 38 (2025)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2025",
+      "kemdiktisaintek"
+    ],
+    "content_id": "Finalis Nasional PIMNAS 38 oleh Kemdiktisaintek (2025): Ketua tim dan AI developer SiaGas, masuk 1,2% teratas dari 33.093 proposal.",
+    "content_en": "National Finalist, PIMNAS 38 by Kemdiktisaintek (2025): Team lead and AI developer of SiaGas, top 1.2% of 33,093 proposals."
+  },
+  {
+    "id": "award-2",
+    "category": "achievement",
+    "title": "Award: 2nd Place, Capture The Flag (2025)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2025",
+      "cyber community gunadarma university"
+    ],
+    "content_id": "Juara 2 Capture The Flag oleh Cyber Community Universitas Gunadarma (2025): Web security, kriptografi, dan digital forensics.",
+    "content_en": "2nd Place, Capture The Flag by Cyber Community Gunadarma University (2025): Web security, cryptography, and digital forensics."
+  },
+  {
+    "id": "award-3",
+    "category": "achievement",
+    "title": "Award: Interview Stage, IOC Digital Hackathon (2026)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2026",
+      "skk migas"
+    ],
+    "content_id": "Tahap Wawancara IOC Digital Hackathon oleh SKK Migas (2026): Mewakili Universitas Gunadarma lewat PETRUG.",
+    "content_en": "Interview Stage, IOC Digital Hackathon by SKK Migas (2026): Represented Gunadarma University with PETRUG."
+  },
+  {
+    "id": "award-4",
+    "category": "achievement",
+    "title": "Award: Adaro Foundation Scholarship (2025)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2025",
+      "adaro foundation"
+    ],
+    "content_id": "Penerima Beasiswa Adaro Foundation oleh Adaro Foundation (2025): Beasiswa berbasis prestasi akademik.",
+    "content_en": "Adaro Foundation Scholarship by Adaro Foundation (2025): Merit based scholarship."
+  },
+  {
+    "id": "award-5",
+    "category": "achievement",
+    "title": "Award: Full Graduate, AI Engineer (2026)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2026",
+      "pijak x ibm skillsbuild"
+    ],
+    "content_id": "Lulus Penuh AI Engineer oleh Pijak x IBM SkillsBuild (2026): Sepuluh kelas, proyek akhir selesai.",
+    "content_en": "Full Graduate, AI Engineer by Pijak x IBM SkillsBuild (2026): Ten courses, final project completed."
+  },
+  {
+    "id": "award-6",
+    "category": "achievement",
+    "title": "Award: PKM-KC Grant Recipient (2025)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2025",
+      "kemdiktisaintek"
+    ],
+    "content_id": "Penerima Pendanaan PKM-KC oleh Kemdiktisaintek (2025): Sistem pendeteksi kebocoran gas berbasis IoT dan AI.",
+    "content_en": "PKM-KC Grant Recipient by Kemdiktisaintek (2025): IoT and AI gas leak detection system."
+  },
+  {
+    "id": "award-7",
+    "category": "achievement",
+    "title": "Award: Samsung Innovation Campus Batch 6 (2024)",
+    "url": "https://www.dzakysyam.my.id/#awards",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "achievement",
+      "award",
+      "2024",
+      "samsung indonesia"
+    ],
+    "content_id": "Peserta Samsung Innovation Campus Batch 6 oleh Samsung Indonesia (2024): Program pemrograman dan problem solving tingkat nasional.",
+    "content_en": "Samsung Innovation Campus Batch 6 by Samsung Indonesia (2024): National programming and problem solving program."
+  },
+  {
+    "id": "cert-gdgoc-itb",
+    "category": "certificate",
+    "title": "Certificate: STACK GDGoC ITB Hackathon 2026 Semifinalist (2026)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2026",
+      "gdgoc itb"
+    ],
+    "content_id": "Sertifikat terverifikasi: Semifinalis STACK GDGoC ITB Hackathon 2026 dari GDGoC ITB (2026).",
+    "content_en": "Verified certificate: STACK GDGoC ITB Hackathon 2026 Semifinalist issued by GDGoC ITB (2026)."
+  },
+  {
+    "id": "cert-skkmigas-ioc-2026",
+    "category": "certificate",
+    "title": "Certificate: IOC Forum & Hackathon AI/ML Hulu Migas 2026 (2026)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2026",
+      "skk migas",
+      "petrug",
+      "hackathon",
+      "ai/ml"
+    ],
+    "content_id": "Sertifikat terverifikasi: IOC Forum & Hackathon AI/ML Hulu Migas 2026 dari SKK Migas sebagai anggota Tim PETRUG Universitas Gunadarma (2026).",
+    "content_en": "Verified certificate: IOC Forum & AI/ML Upstream Oil & Gas Hackathon 2026 issued by SKK Migas as a member of Team PETRUG Universitas Gunadarma (2026)."
+  },
+  {
+    "id": "cert-technofair-ctf",
+    "category": "certificate",
+    "title": "Certificate: 2nd Champion Capture The Flag TechnoFair 12.0 (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "bem fikti ug"
+    ],
+    "content_id": "Sertifikat terverifikasi: Juara 2 Capture The Flag TechnoFair 12.0 dari BEM FIKTI UG (2025).",
+    "content_en": "Verified certificate: 2nd Champion Capture The Flag TechnoFair 12.0 issued by BEM FIKTI UG (2025)."
+  },
+  {
+    "id": "cert-kemenkeu",
+    "category": "certificate",
+    "title": "Certificate: Internship Certificate (2026)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2026",
+      "kementerian keuangan ri"
+    ],
+    "content_id": "Sertifikat terverifikasi: Sertifikat Magang dari Kementerian Keuangan RI (2026).",
+    "content_en": "Verified certificate: Internship Certificate issued by Kementerian Keuangan RI (2026)."
+  },
+  {
+    "id": "cert-dicoding-dl",
+    "category": "certificate",
+    "title": "Certificate: Deep Learning Fundamentals (2026)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2026",
+      "dicoding indonesia"
+    ],
+    "content_id": "Sertifikat terverifikasi: Fundamental Deep Learning dari Dicoding Indonesia (2026).",
+    "content_en": "Verified certificate: Deep Learning Fundamentals issued by Dicoding Indonesia (2026)."
+  },
+  {
+    "id": "cert-dicoding-dv",
+    "category": "certificate",
+    "title": "Certificate: Data Visualisation Basics (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "dicoding indonesia"
+    ],
+    "content_id": "Sertifikat terverifikasi: Dasar Visualisasi Data dari Dicoding Indonesia (2025).",
+    "content_en": "Verified certificate: Data Visualisation Basics issued by Dicoding Indonesia (2025)."
+  },
+  {
+    "id": "cert-ug-html5",
+    "category": "certificate",
+    "title": "Certificate: Building Websites with HTML5 (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "gunadarma university"
+    ],
+    "content_id": "Sertifikat terverifikasi: Membangun Website dengan HTML5 dari Gunadarma University (2025).",
+    "content_en": "Verified certificate: Building Websites with HTML5 issued by Gunadarma University (2025)."
+  },
+  {
+    "id": "cert-pijak-ai",
+    "category": "certificate",
+    "title": "Certificate: AI Engineer Learning Path Graduate (2026)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2026",
+      "pijak x ibm skillsbuild"
+    ],
+    "content_id": "Sertifikat terverifikasi: AI Engineer Learning Path dari Pijak x IBM SkillsBuild (2026).",
+    "content_en": "Verified certificate: AI Engineer Learning Path Graduate issued by Pijak x IBM SkillsBuild (2026)."
+  },
+  {
+    "id": "cert-pimnas38",
+    "category": "certificate",
+    "title": "Certificate: PIMNAS 38 Participant (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "kemdiktisaintek"
+    ],
+    "content_id": "Sertifikat terverifikasi: Peserta PIMNAS 38 dari Kemdiktisaintek (2025).",
+    "content_en": "Verified certificate: PIMNAS 38 Participant issued by Kemdiktisaintek (2025)."
+  },
+  {
+    "id": "cert-pkm-kc",
+    "category": "certificate",
+    "title": "Certificate: PKM-KC Grant Recipient (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "kemdiktisaintek"
+    ],
+    "content_id": "Sertifikat terverifikasi: Pendanaan PKM-KC dari Kemdiktisaintek (2025).",
+    "content_en": "Verified certificate: PKM-KC Grant Recipient issued by Kemdiktisaintek (2025)."
+  },
+  {
+    "id": "cert-sxc",
+    "category": "certificate",
+    "title": "Certificate: Staff of Information & Technology (2025)",
+    "url": "https://www.dzakysyam.my.id/#certificates",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "certificate",
+      "certification",
+      "2025",
+      "studentsxceos international summit"
+    ],
+    "content_id": "Sertifikat terverifikasi: Staff of IT dari StudentsxCEOs International Summit (2025).",
+    "content_en": "Verified certificate: Staff of Information & Technology issued by StudentsxCEOs International Summit (2025)."
+  },
+  {
+    "id": "org-1",
+    "category": "organization",
+    "title": "Organization: Staff of Information and Technology at SxC International Summit 2025",
+    "url": "https://www.dzakysyam.my.id/#organizations",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "organization",
+      "2025",
+      "sxc international summit 2025"
+    ],
+    "content_id": "Staff of Information and Technology di SxC International Summit 2025 (2025): Panitia bidang IT untuk summit internasional mahasiswa.",
+    "content_en": "Staff of Information and Technology at SxC International Summit 2025 (2025): IT committee for an international student summit."
+  },
+  {
+    "id": "org-2",
+    "category": "organization",
+    "title": "Organization: Building Division at Gunadarma Mengabdi Batch X",
+    "url": "https://www.dzakysyam.my.id/#organizations",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "organization",
+      "2024",
+      "gunadarma mengabdi batch x"
+    ],
+    "content_id": "Divisi Building di Gunadarma Mengabdi Batch X (2024): Merakit menara PLTBS di Desa Gobang, Rumpin, Bogor, dan menulis buku modul K3.",
+    "content_en": "Building Division at Gunadarma Mengabdi Batch X (2024): Built a wind and solar power tower in Gobang Village, Bogor, and wrote its safety module."
+  },
+  {
+    "id": "org-3",
+    "category": "organization",
+    "title": "Organization: Public Relations Division at Tim Korsa",
+    "url": "https://www.dzakysyam.my.id/#organizations",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "organization",
+      "2024",
+      "tim korsa"
+    ],
+    "content_id": "Divisi Public Relations di Tim Korsa (2024): Konsep presentasi FTI-EXPO 2024 dan prototipe mesin kapal di SketchUp.",
+    "content_en": "Public Relations Division at Tim Korsa (2024): FTI-EXPO 2024 pitch concept and a ship engine prototype in SketchUp."
+  },
+  {
+    "id": "org-4",
+    "category": "organization",
+    "title": "Organization: MC and registration at ITSOCIART Fest 4.0",
+    "url": "https://www.dzakysyam.my.id/#organizations",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "organization",
+      "2024",
+      "itsociart fest 4.0"
+    ],
+    "content_id": "MC dan registrasi di ITSOCIART Fest 4.0 (2024): Membawakan acara dan memeriksa pendaftaran peserta lomba.",
+    "content_en": "MC and registration at ITSOCIART Fest 4.0 (2024): Hosted the event and checked competition registrations."
+  },
+  {
+    "id": "org-5",
+    "category": "organization",
+    "title": "Organization: Media Partner Division at Pekayon Onesix Festival 2021",
+    "url": "https://www.dzakysyam.my.id/#organizations",
+    "updated_at": "2026-12-29",
+    "tags": [
+      "organization",
+      "2021",
+      "pekayon onesix festival 2021"
+    ],
+    "content_id": "Divisi Media Partner di Pekayon Onesix Festival 2021 (2021): Menjalin dan menegosiasikan kerja sama media.",
+    "content_en": "Media Partner Division at Pekayon Onesix Festival 2021 (2021): Secured and negotiated media partnerships."
+  }
+]

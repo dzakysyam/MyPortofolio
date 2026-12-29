@@ -10,7 +10,7 @@ import {
 import { jump, sections } from '../lib/smooth'
 import type { Lang, Translate } from '../api/types'
 const Stack = make('m12 3 9 5-9 5-9-5zM3 13l9 5 9-5')
-const links = sections.filter(([id]) => ['about', 'tech', 'experience', 'work', 'gallery'].includes(id))
+const links = sections.filter(([id]) => ['about', 'tech', 'experience', 'work', 'gallery', 'ai'].includes(id))
 export default function Header({
   active,
   menu,

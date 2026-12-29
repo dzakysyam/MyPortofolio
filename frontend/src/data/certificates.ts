@@ -1,6 +1,13 @@
 // Tambah sertifikat: simpan gambar di public/media/certificates lalu tambah satu baris di sini
 export const certificates = [
   {
+    image: '/media/certificates/skkmigas-ioc-hackathon-2026.webp',
+    id: 'IOC Forum & Hackathon AI/ML Hulu Migas 2026',
+    en: 'IOC Forum & AI/ML Upstream Oil & Gas Hackathon 2026',
+    issuer: 'SKK Migas',
+    year: '2026',
+  },
+  {
     image: '/media/certificates/gdgoc-itb-stack-2026.webp',
     id: 'Semifinalis STACK GDGoC ITB Hackathon 2026',
     en: 'STACK GDGoC ITB Hackathon 2026 Semifinalist',

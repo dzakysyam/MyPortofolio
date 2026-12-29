@@ -169,15 +169,31 @@ async fn remove(State(s): State<Shared>, Path((t, id)): Path<(String, i64)>) -> 
     s.invalidate().await;
     Ok(StatusCode::NO_CONTENT.into_response())
 }
-async fn upload(State(s): State<Shared>, mut form: Multipart) -> Api {
+async fn upload(
+    State(s): State<Shared>,
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    mut form: Multipart,
+) -> Api {
+    let ip_hash = ip_key(&s, addr);
     let file = form
         .next_field()
         .await
         .map_err(|_| invalid())?
         .ok_or_else(invalid)?;
+    if let Some(fname) = file.file_name()
+        && let Err(hit) = crate::waf::inspect_upload_filename(fname)
+    {
+        crate::waf::log_event(&s, &ip_hash, "POST", "/api/v1/admin/upload", &hit).await;
+        return Err(Failure(StatusCode::FORBIDDEN, hit.rule));
+    }
+    let content_type = file.content_type().map(str::to_owned);
     let data = file.bytes().await.map_err(|_| invalid())?;
     if data.len() > 8 * 1024 * 1024 {
         return Err(invalid());
+    }
+    if let Err(hit) = crate::waf::inspect_upload_payload(content_type.as_deref(), &data) {
+        crate::waf::log_event(&s, &ip_hash, "POST", "/api/v1/admin/upload", &hit).await;
+        return Err(Failure(StatusCode::FORBIDDEN, hit.rule));
     }
     let name = digest(&data);
     let root = s.config.uploads.clone();

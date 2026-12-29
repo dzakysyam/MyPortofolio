@@ -17,7 +17,8 @@ RUN mkdir -p /app/data/uploads && chown -R 10001:10001 /app/data
 COPY --from=api /build/backend/target/release/syam /app/syam
 COPY --from=web /build/frontend/dist /app/www
 COPY database/seed/seed.sql /app/seed.sql
-ENV APP_ADDR=0.0.0.0:8080 DATABASE_URL=sqlite:///app/data/portfolio.db STATIC_DIR=/app/www UPLOAD_DIR=/app/data/uploads SEED_PATH=/app/seed.sql
+COPY database/kb/knowledge.json /app/knowledge.json
+ENV APP_ADDR=0.0.0.0:8080 DATABASE_URL=sqlite:///app/data/portfolio.db STATIC_DIR=/app/www UPLOAD_DIR=/app/data/uploads SEED_PATH=/app/seed.sql KB_PATH=/app/knowledge.json
 USER 10001:10001
 EXPOSE 8080
 ENTRYPOINT ["/app/syam"]

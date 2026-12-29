@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react'
 import Header from './components/Header'
 import { usePortfolio } from './api/usePortfolio'
 import { useIntro } from './lib/useIntro'
@@ -9,13 +9,16 @@ import StackNav from './components/StackNav'
 import TechStack from './sections/TechStack'
 import Skeleton from './components/Skeleton'
 import type { Lang, Translate } from './api/types'
+import type { AiTab } from './ai/SyamAIModal'
 import Hero from './sections/Hero'
+import SyamAISection from './sections/SyamAISection'
 import Story from './sections/Story'
 import Work from './sections/Work'
 import Organizations from './sections/Organizations'
 import Gallery from './sections/Gallery'
 import Contact from './sections/Contact'
 import Certificates from './sections/Certificates'
+const SyamAIModal = lazy(() => import('./ai/SyamAIModal'))
 export default function App() {
   const [lang, setLang] = useState<Lang>(
     pref('lang', 'id') === 'en' ? 'en' : 'id',
@@ -23,6 +26,7 @@ export default function App() {
   const [night, setNight] = useState(pref('theme', 'light') === 'dark')
   const { data, fail } = usePortfolio(lang)
   const [cmd, palette] = useState(false)
+  const [aiTab, setAiTab] = useState<AiTab | null>(null)
   const reduce = useMedia('(prefers-reduced-motion: reduce)')
   const [hasGL] = useState(() => !reduce && webgl())
   const gl = hasGL && !reduce
@@ -75,13 +79,29 @@ export default function App() {
         <Certificates t={t} />
         <Organizations {...{ data, t }} />
         <Gallery photos={data.gallery} t={t} />
+        <SyamAISection t={t} openAi={(tab) => setAiTab(tab)} />
         <Contact
           {...{ t, lang }}
           profile={data.profile}
         />
       </main>
-      <Dock t={t} active={active} menu={() => palette(true)} />
+      <Dock
+        t={t}
+        active={active}
+        menu={() => palette(true)}
+      />
       {cmd && <StackNav t={t} active={active} close={() => palette(false)} />}
+      {aiTab && (
+        <Suspense fallback={null}>
+          <SyamAIModal
+            tab={aiTab}
+            setTab={setAiTab}
+            close={() => setAiTab(null)}
+            lang={lang}
+            t={t}
+          />
+        </Suspense>
+      )}
     </>
   )
 }
