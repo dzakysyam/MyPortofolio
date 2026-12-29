@@ -342,16 +342,18 @@ dialog::backdrop {
   padding: 65px 6% 42px;
   width: min(94vw, 720px);
 }
+.contact {
+  overflow: hidden;
+}
+.contact-submit-dart {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 6px;
+}
 .contact-sent {
   width: min(92vw, 440px);
   padding: 62px 24px 26px;
   overflow: hidden;
-}
-.contact-sent-dart {
-  min-height: 150px;
-  padding: 20px 0 8px;
-  display: grid;
-  place-items: center;
 }
 .ui-alert {
   position: relative;

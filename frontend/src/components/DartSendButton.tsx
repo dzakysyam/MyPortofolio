@@ -9,6 +9,7 @@ export interface DartSendButtonProps {
   holdMs?: number
   theme?: 'dark' | 'light'
   autoPlayOnMount?: boolean
+  beforeSend?: () => boolean
   onSend?: () => void
   onComplete?: () => void
   className?: string
@@ -271,11 +272,12 @@ const STYLES = `
 }
 
 .dt-air{
+  display:none;
   position:absolute; left:calc(50% - 1.5 * var(--w)); top:calc(50% - 1.9 * var(--w));
   width:calc(4.2 * var(--w)); height:calc(2.9 * var(--w));
   overflow:visible; pointer-events:none; opacity:0;
 }
-.dt-root[data-state="folding"] .dt-air{ opacity:var(--air,1); }
+.dt-root[data-state="folding"] .dt-air{ display:block; opacity:var(--air,1); }
 .dt-facet{
   --l:.7;
   fill:color-mix(in oklab,var(--dt-paper-lit) calc(var(--l) * 100%),var(--dt-paper-dim));
@@ -316,6 +318,7 @@ export default function DartSendButton({
   holdMs = 1500,
   theme = 'light',
   autoPlayOnMount = false,
+  beforeSend,
   onSend,
   onComplete,
   className = '',
@@ -330,8 +333,8 @@ export default function DartSendButton({
   const wakeBRef = useRef<SVGPathElement>(null)
   const refocus = useRef(false)
 
-  const opts = useRef({ holdMs, sentLabel, onSend, onComplete })
-  opts.current = { holdMs, sentLabel, onSend, onComplete }
+  const opts = useRef({ holdMs, sentLabel, beforeSend, onSend, onComplete })
+  opts.current = { holdMs, sentLabel, beforeSend, onSend, onComplete }
 
   const api = useRef<{ send: () => void } | null>(null)
 
@@ -437,6 +440,7 @@ export default function DartSendButton({
 
     function send() {
       if (flying) return
+      if (opts.current.beforeSend && !opts.current.beforeSend()) return
       flying = true
       refocus.current = document.activeElement === btnRef.current
       backAt = T_REST + Math.max(0, opts.current.holdMs) + BACK_GAP

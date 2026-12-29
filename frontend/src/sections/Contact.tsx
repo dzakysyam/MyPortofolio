@@ -1,4 +1,4 @@
-import { useState, useEffect, type FormEvent } from 'react'
+import { useState, useEffect, useRef, type FormEvent } from 'react'
 import { ArrowUpRight, ArrowUp, Copy, Check } from '../lib/icons'
 import type { Profile, Lang, Translate } from '../api/types'
 import { Modal } from '../lib/ui'
@@ -16,38 +16,37 @@ export default function Contact({
   const [isOpen, open] = useState(false),
     [copy, copied] = useState(false),
     [state, set] = useState(''),
-    [dartDone, setDartDone] = useState(false),
     [clock, now] = useState(Date.now())
+  const formRef = useRef<HTMLFormElement>(null)
+  const pendingMailto = useRef<string | null>(null)
   useEffect(() => {
     const timer = setInterval(() => now(Date.now()), 15000)
     return () => clearInterval(timer)
   }, [])
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const data = Object.fromEntries(new FormData(e.currentTarget))
-    const openMailto = () => {
-      if (String(data.website || '').trim()) {
-        set('sent')
-        return
-      }
-      const name = String(data.name || '').trim()
-      const email = String(data.email || '').trim()
-      const company = String(data.company || '').trim()
-      const message = String(data.message || '').trim()
-      const subject = encodeURIComponent(
-        `[Portfolio] ${name}${company ? ` (${company})` : ''}`,
-      )
-      const body = encodeURIComponent(
-        `${message}\n\n---\n${name}\n${email}${company ? `\n${company}` : ''}`,
-      )
-      window.location.href = `mailto:${p.email}?subject=${subject}&body=${body}`
-      set('sent')
-    }
+  function buildMailto(data: Record<string, FormDataEntryValue>) {
+    if (String(data.website || '').trim()) return null
+    const name = String(data.name || '').trim()
+    const email = String(data.email || '').trim()
+    const company = String(data.company || '').trim()
+    const message = String(data.message || '').trim()
+    const subject = encodeURIComponent(
+      `[Portfolio] ${name}${company ? ` (${company})` : ''}`,
+    )
+    const body = encodeURIComponent(
+      `${message}\n\n---\n${name}\n${email}${company ? `\n${company}` : ''}`,
+    )
+    return `mailto:${p.email}?subject=${subject}&body=${body}`
+  }
+  async function sendPayload() {
+    const form = formRef.current
+    if (!form) return
+    const data = Object.fromEntries(new FormData(form))
+    pendingMailto.current = null
     if (
       (import.meta as unknown as { env?: { VITE_STATIC?: string } }).env
         ?.VITE_STATIC === 'true'
     ) {
-      openMailto()
+      pendingMailto.current = buildMailto(data)
       return
     }
     set('sending')
@@ -59,13 +58,29 @@ export default function Contact({
         signal: AbortSignal.timeout(12000),
       })
       if (r.status === 404 || r.status === 405) {
-        openMailto()
+        pendingMailto.current = buildMailto(data)
         return
       }
-      set(r.ok ? 'sent' : r.status === 429 ? 'slow' : 'fail')
+      if (!r.ok) {
+        set(r.status === 429 ? 'slow' : 'fail')
+      }
     } catch {
-      openMailto()
+      pendingMailto.current = buildMailto(data)
     }
+  }
+  function handleDartComplete() {
+    if (state === 'fail' || state === 'slow') return
+    set('sent')
+    const href = pendingMailto.current
+    if (href) {
+      pendingMailto.current = null
+      window.setTimeout(() => {
+        window.location.href = href
+      }, 280)
+    }
+  }
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
   }
   return (
     <footer id="contact">
@@ -76,7 +91,7 @@ export default function Contact({
           onClick={() => {
             open(true)
             set('')
-            setDartDone(false)
+            pendingMailto.current = null
           }}
         >
           {t('Hubungi', 'Get in')} <em>{t('saya', 'touch')}</em> <ArrowUpRight />
@@ -129,38 +144,19 @@ export default function Contact({
           <Modal title={t('Kontak', 'Contact')} close={() => open(false)}>
             {state === 'sent' ? (
               <div className="contact-sent">
-                {dartDone ? (
-                  <Alert
-                    variant="success"
-                    size="lg"
-                    layout="row"
-                    icon={<CircleCheckIcon size={18} />}
-                  >
-                    <p className="ui-alert-text">
-                      {t('Pesan terkirim!', 'Message sent successfully!')}
-                    </p>
-                  </Alert>
-                ) : (
-                  <div className="contact-sent-dart">
-                    <DartSendButton
-                      autoPlayOnMount
-                      theme={
-                        typeof document !== 'undefined' &&
-                        document.documentElement.dataset.theme === 'dark'
-                          ? 'dark'
-                          : 'light'
-                      }
-                      label={t('Kirim', 'Send')}
-                      ariaLabel={t('Kirim pesan', 'Send message')}
-                      sentLabel={t('Terkirim', 'Sent')}
-                      holdMs={700}
-                      onComplete={() => setDartDone(true)}
-                    />
-                  </div>
-                )}
+                <Alert
+                  variant="success"
+                  size="lg"
+                  layout="row"
+                  icon={<CircleCheckIcon size={18} />}
+                >
+                  <p className="ui-alert-text">
+                    {t('Pesan terkirim!', 'Message sent successfully!')}
+                  </p>
+                </Alert>
               </div>
             ) : (
-              <form className="contact" onSubmit={submit}>
+              <form ref={formRef} className="contact" onSubmit={submit}>
                 <h3>{t('Kirim pesan', 'Get in touch')}</h3>
                 <label>
                   {t('Nama', 'Name')}
@@ -195,12 +191,23 @@ export default function Contact({
                       ? t('Coba lagi dalam 10 menit', 'Try again in 10 minutes')
                       : ''}
                 </p>
-                <button disabled={state === 'sending'} className="pill">
-                  {state === 'sending'
-                    ? t('Mengirim', 'Sending')
-                    : t('Kirim', 'Send')}{' '}
-                  <ArrowUpRight />
-                </button>
+                <div className="contact-submit-dart">
+                  <DartSendButton
+                    theme={
+                      typeof document !== 'undefined' &&
+                      document.documentElement.dataset.theme === 'dark'
+                        ? 'dark'
+                        : 'light'
+                    }
+                    label={t('Kirim', 'Send')}
+                    ariaLabel={t('Kirim pesan', 'Send message')}
+                    sentLabel={t('Terkirim', 'Sent')}
+                    holdMs={650}
+                    beforeSend={() => formRef.current?.reportValidity() ?? false}
+                    onSend={() => void sendPayload()}
+                    onComplete={handleDartComplete}
+                  />
+                </div>
               </form>
             )}
           </Modal>
