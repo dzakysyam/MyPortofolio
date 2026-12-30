@@ -1,6 +1,10 @@
 import {
+  checkRateLimit,
   evaluateRequirementsDeterministic,
+  exceedsBodyLimit,
+  getClientIp,
   getGeminiConfig,
+  isAllowedOrigin,
   isPromptInjection,
   jsonError,
   loadKbDocs,
@@ -8,6 +12,16 @@ import {
 } from '../_lib/syamAi'
 
 export async function POST(request: Request): Promise<Response> {
+  if (!isAllowedOrigin(request)) {
+    return jsonError(403, 'forbidden_origin')
+  }
+  if (exceedsBodyLimit(request, 32 * 1024)) {
+    return jsonError(413, 'payload_too_large')
+  }
+  if (!checkRateLimit(`jobfit:${getClientIp(request)}`, 12)) {
+    return jsonError(429, 'rate_limit')
+  }
+
   let body: { description?: string; lang?: string }
   try {
     body = (await request.json()) as { description?: string; lang?: string }

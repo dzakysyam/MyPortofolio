@@ -252,6 +252,61 @@ export function jsonError(status: number, code: string): Response {
   })
 }
 
+const RATE_WINDOW_MS = 10 * 60 * 1000
+const rateBuckets = new Map<string, number[]>()
+
+export function getClientIp(request: Request): string {
+  const fwd = request.headers.get('x-forwarded-for')
+  if (fwd) return fwd.split(',')[0].trim()
+  return request.headers.get('x-real-ip')?.trim() || 'unknown'
+}
+
+export function checkRateLimit(bucketKey: string, maxRequests: number): boolean {
+  const now = Date.now()
+  const cutoff = now - RATE_WINDOW_MS
+  const prev = rateBuckets.get(bucketKey) || []
+  const recent = prev.filter((t) => t > cutoff)
+  if (recent.length >= maxRequests) {
+    rateBuckets.set(bucketKey, recent)
+    return false
+  }
+  recent.push(now)
+  rateBuckets.set(bucketKey, recent)
+  if (rateBuckets.size > 2000) {
+    for (const [k, v] of rateBuckets) {
+      if (v.length === 0 || v[v.length - 1] <= cutoff) rateBuckets.delete(k)
+    }
+  }
+  return true
+}
+
+const ALLOWED_ORIGIN_HOSTS = new Set([
+  'www.dzakysyam.my.id',
+  'dzakysyam.my.id',
+  'localhost',
+  '127.0.0.1',
+])
+
+export function isAllowedOrigin(request: Request): boolean {
+  const origin = request.headers.get('origin')
+  if (!origin) return true
+  try {
+    const u = new URL(origin)
+    if (ALLOWED_ORIGIN_HOSTS.has(u.hostname)) return true
+    if (u.hostname.endsWith('.vercel.app') && u.hostname.includes('myportofolio')) return true
+    return false
+  } catch {
+    return false
+  }
+}
+
+export function exceedsBodyLimit(request: Request, maxBytes: number): boolean {
+  const cl = request.headers.get('content-length')
+  if (!cl) return false
+  const n = Number(cl)
+  return Number.isFinite(n) && n > maxBytes
+}
+
 export function getGeminiConfig() {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim()
   const model = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim()

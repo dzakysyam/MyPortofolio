@@ -1,7 +1,11 @@
 import {
   buildChatSystemPrompt,
+  checkRateLimit,
   containsSensitiveLeak,
+  exceedsBodyLimit,
+  getClientIp,
   getGeminiConfig,
+  isAllowedOrigin,
   isPromptInjection,
   jsonError,
   loadKbDocs,
@@ -12,6 +16,16 @@ import {
 } from '../_lib/syamAi'
 
 export async function POST(request: Request): Promise<Response> {
+  if (!isAllowedOrigin(request)) {
+    return jsonError(403, 'forbidden_origin')
+  }
+  if (exceedsBodyLimit(request, 32 * 1024)) {
+    return jsonError(413, 'payload_too_large')
+  }
+  if (!checkRateLimit(`chat:${getClientIp(request)}`, 20)) {
+    return jsonError(429, 'rate_limit')
+  }
+
   let body: { message?: string; history?: ChatMessage[]; lang?: string }
   try {
     body = (await request.json()) as {
